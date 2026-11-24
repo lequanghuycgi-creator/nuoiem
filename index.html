@@ -203,6 +203,7 @@
   .f-text h3 { font-size: clamp(28px, 3.2vw, 40px); line-height: 1.12; letter-spacing: -.025em; font-weight: 800; margin-bottom: 18px; }
   .f-text p { color: var(--ink-2); font-size: 18px; }
   .f-text .chip { display: inline-block; margin-top: 22px; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: var(--warm-soft); color: var(--warm); }
+  .f-text .chip.new { background: var(--ok-soft); color: var(--ok); }
   .f-shot {
     border-radius: 16px; overflow: hidden; background: #fff; border: 1px solid rgba(0,0,0,.07);
     box-shadow: 0 30px 60px -25px rgba(30,20,10,.25), 0 2px 6px rgba(0,0,0,.04);
@@ -580,8 +581,8 @@
       <div class="f-text reveal">
         <span class="label">Quản lý nợ</span>
         <h3>Cưỡng chế nợ.<br>Gọn trong vài bước.</h3>
-        <p>Ban hành thông báo, quyết định cưỡng chế tài khoản, giải tỏa cưỡng chế và tính tiền chậm nộp lệ phí môn bài tự động.</p>
-        <span class="chip">Cưỡng chế hóa đơn đang phát triển</span>
+        <p>Ban hành thông báo, quyết định cưỡng chế tài khoản và cưỡng chế hóa đơn, giải tỏa cưỡng chế và tính tiền chậm nộp lệ phí môn bài tự động.</p>
+        <span class="chip new">Mới · Cưỡng chế hóa đơn</span>
       </div>
       <div class="f-shot reveal d1" onclick="openLightbox('demo19.png')"><img src="img/f-no.png" alt="Chức năng ban hành quyết định cưỡng chế tài khoản" loading="lazy"></div>
     </div>
@@ -800,7 +801,7 @@ const COMPARE = [
     ["Ban hành thông báo THXC", 0, 1],
     ["Giải tỏa cưỡng chế tài khoản, hóa đơn", 0, 1],
     ["Cưỡng chế tài khoản", 0, 1],
-    ["Cưỡng chế hóa đơn", 0, "dev"],
+    ["Cưỡng chế hóa đơn", 0, 1],
     ["Bảng tính tiền chậm nộp lệ phí môn bài", 0, 1],
   ]},
   { group: "III. Kê khai, kế toán thuế", rows: [
