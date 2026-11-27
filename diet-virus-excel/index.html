@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diệt virus Excel NEGS, FOXZ, LAROUX miễn phí – DietVirusExcel | kiemtrathue.vn</title>
+<meta name="description" content="DietVirusExcel: phần mềm diệt virus Excel NEGS, FOXZ, LAROUX miễn phí. Quét an toàn không mở file, diệt đúng phần nhiễm, giữ nguyên dữ liệu, dọn XLSTART chống tái nhiễm virus macro Excel.">
+<meta name="keywords" content="diệt virus excel, virus NEGS, virus foxz, virus laroux, xlstart, virus macro excel, DietVirusExcel">
+<link rel="canonical" href="https://kiemtrathue.vn/diet-virus-excel/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DietVirusExcel – Diệt virus Excel NEGS, FOXZ, LAROUX miễn phí">
+<meta property="og:description" content="Quét an toàn, diệt đúng phần nhiễm, giữ nguyên dữ liệu và chống tái nhiễm. Dự án vì cộng đồng của kiemtrathue.vn.">
+<meta property="og:url" content="https://kiemtrathue.vn/diet-virus-excel/">
+<meta property="og:locale" content="vi_VN">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "DietVirusExcel",
+  "softwareVersion": "1.0",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "Windows 10, Windows 11",
+  "description": "Phần mềm diệt virus Excel NEGS, FOXZ, LAROUX miễn phí, quét an toàn không mở file, diệt đúng phần nhiễm và chống tái nhiễm.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "VND" },
+  "publisher": { "@type": "Organization", "name": "kiemtrathue.vn", "url": "https://kiemtrathue.vn/" }
+}
+</script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9BPJ2B3L2L"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-9BPJ2B3L2L');
+</script>
+<link rel="icon" href="../logo.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #fbfaf7; --surface: #fff; --surface-2: #f3f1ec; --line: #e7e3da;
+    --ink: #16191f; --ink-2: #4b5260; --ink-3: #868c97;
+    --brand: #a3191c; --brand-ink: #7d1215; --brand-soft: #fbeceb;
+    --gold: #d9a521; --gold-light: #f4d27a; --warm: #96660a; --warm-soft: #fbf2d9;
+    --ok: #1e7a46; --ok-soft: #e6f3ea;
+    --wrap: 1160px; --ease: cubic-bezier(.2,.7,.2,1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Be Vietnam Pro', system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; font-size: 17px; -webkit-font-smoothing: antialiased; }
+  img, svg { display: block; }
+  a { color: inherit; }
+  section { scroll-margin-top: 70px; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+  .narrow { max-width: 820px; margin: 0 auto; }
+  .center { text-align: center; }
+
+  .title { font-size: clamp(30px, 4.6vw, 52px); line-height: 1.1; letter-spacing: -.03em; font-weight: 800; }
+  .title em { font-style: normal; color: var(--brand); }
+  .sub { font-size: clamp(17px, 1.9vw, 20px); line-height: 1.55; color: var(--ink-2); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 26px; border-radius: 999px; font-family: inherit; font-weight: 600; font-size: 16px; line-height: 1.2; text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: background .25s, transform .25s var(--ease), box-shadow .25s; white-space: nowrap; }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+  .btn-primary { background: var(--brand); color: #fff; }
+  .btn-primary:hover { background: var(--brand-ink); transform: translateY(-1px); box-shadow: 0 8px 20px rgba(163,25,28,.25); }
+  .btn-ghost { background: transparent; color: var(--brand); border-color: rgba(163,25,28,.35); }
+  .btn-ghost:hover { background: var(--brand-soft); }
+  .btn-gold { background: var(--gold); color: #1b1206; }
+  .btn-gold:hover { background: var(--gold-light); }
+  .btn-lg { padding: 18px 34px; font-size: 18px; }
+  .btn-sm { padding: 8px 15px; font-size: 14px; }
+
+  /* Nav */
+  .nav { position: sticky; top: 0; z-index: 50; background: rgba(251,250,247,.82); backdrop-filter: saturate(1.8) blur(18px); -webkit-backdrop-filter: saturate(1.8) blur(18px); border-bottom: 1px solid rgba(0,0,0,.06); }
+  .nav::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, var(--brand) 0 82%, var(--gold) 82%); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; font-weight: 700; font-size: 16px; }
+  .brand img { width: 26px; height: 26px; }
+  .nav-links { display: flex; gap: 28px; font-size: 14px; }
+  .nav-links a { text-decoration: none; color: var(--ink-2); }
+  .nav-links a:hover, .nav-links a.active { color: var(--ink); }
+  .nav-links a.active { font-weight: 600; }
+
+  /* Hero */
+  .hero { padding: 80px 0 96px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; color: var(--ok); background: var(--ok-soft); padding: 6px 14px; border-radius: 999px; margin-bottom: 22px; }
+  .pill i { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+  h1 { font-size: clamp(36px, 5.6vw, 64px); line-height: 1.06; letter-spacing: -.035em; font-weight: 800; margin-bottom: 22px; }
+  h1 em { font-style: normal; color: var(--brand); display: block; font-size: .62em; letter-spacing: -.01em; margin-top: 10px; }
+  .hero .sub { margin-bottom: 32px; max-width: 580px; }
+  .dl-meta { margin-top: 14px; font-size: 14px; color: var(--ink-3); }
+  .dl-meta b { color: var(--ink-2); font-weight: 600; }
+
+  .shield { position: relative; aspect-ratio: 1; max-width: 380px; margin: 0 auto; display: grid; place-items: center; }
+  .shield::before { content: ""; position: absolute; inset: 8%; border-radius: 50%; background: radial-gradient(closest-side, rgba(217,165,33,.28), rgba(163,25,28,.08) 65%, transparent); filter: blur(10px); }
+  .shield svg { position: relative; width: 72%; height: auto; filter: drop-shadow(0 30px 40px rgba(125,18,21,.25)); }
+  .tags { position: absolute; inset: 0; }
+  .tags span { position: absolute; font-size: 13px; font-weight: 700; letter-spacing: .04em; padding: 6px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--line); box-shadow: 0 8px 20px -8px rgba(0,0,0,.18); color: var(--ink-2); }
+  .tags span s { color: var(--brand); text-decoration-thickness: 2px; }
+  .tags span:nth-child(1) { top: 10%; left: 0; }
+  .tags span:nth-child(2) { top: 46%; right: -4%; }
+  .tags span:nth-child(3) { bottom: 10%; left: 6%; }
+
+  .section { padding: 112px 0; }
+  .section.white { background: #fff; }
+  .section.dark { background: #15110f; color: #f5efe6; }
+  .head { margin-bottom: 56px; }
+  .head .sub { margin-top: 16px; }
+
+  /* Problem */
+  .problem { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .p-card { padding: 30px; border-radius: 20px; background: var(--surface-2); }
+  .p-card b { display: block; font-size: 19px; letter-spacing: -.01em; margin-bottom: 8px; }
+  .p-card p { color: var(--ink-2); font-size: 16px; }
+
+  /* Features */
+  .features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .feature { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 34px; }
+  .icon { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: var(--brand-soft); color: var(--brand); margin-bottom: 20px; }
+  .icon svg { width: 24px; height: 24px; }
+  .feature h3 { font-size: 22px; letter-spacing: -.015em; margin-bottom: 10px; }
+  .feature p { color: var(--ink-2); font-size: 16px; }
+  .feature ul { list-style: none; margin-top: 14px; display: grid; gap: 8px; }
+  .feature li { position: relative; padding-left: 24px; font-size: 15.5px; color: var(--ink-2); }
+  .feature li::before { content: "✓"; position: absolute; left: 0; color: var(--ok); font-weight: 700; }
+
+  /* Steps */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; counter-reset: s; }
+  .step::before { counter-increment: s; content: "0" counter(s); display: block; font-size: 15px; font-weight: 700; color: var(--gold); letter-spacing: .05em; margin-bottom: 14px; padding-top: 18px; border-top: 2px solid var(--brand); }
+  .step h3 { font-size: 22px; letter-spacing: -.015em; margin-bottom: 8px; }
+  .step p { color: var(--ink-2); font-size: 16px; }
+  .step b { color: var(--ink); }
+
+  .notice { margin-top: 56px; display: flex; gap: 14px; padding: 22px 24px; border-radius: 18px; background: var(--warm-soft); color: #5c3d00; font-size: 15.5px; }
+  .notice svg { width: 22px; height: 22px; flex: none; margin-top: 2px; color: var(--warm); }
+  .notice b { color: #3f2a00; }
+  .notice p + p { margin-top: 8px; }
+
+  /* FAQ */
+  .faq { max-width: 820px; margin: 0 auto; }
+  details { border-bottom: 1px solid var(--line); }
+  details:first-child { border-top: 1px solid var(--line); }
+  summary { cursor: pointer; list-style: none; padding: 24px 0; font-weight: 600; font-size: 18px; display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-size: 26px; font-weight: 400; line-height: 1; color: var(--brand); transition: transform .3s var(--ease); flex: none; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { padding: 0 0 24px; color: var(--ink-2); font-size: 16.5px; }
+
+  /* Cross-sell */
+  .cross { background: radial-gradient(800px 400px at 50% 0%, #4a1414, #15110f 70%); color: #f5efe6; }
+  .cross .eyebrow { font-size: 14px; font-weight: 700; color: var(--gold-light); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 16px; }
+  .cross .title { color: #fff; }
+  .cross .title em { color: var(--gold-light); }
+  .cross .sub { color: rgba(245,239,230,.75); margin: 20px auto 34px; max-width: 640px; }
+  .cross ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 36px; }
+  .cross li { font-size: 14.5px; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); }
+
+  .final { text-align: center; }
+  .final .sub { margin: 14px auto 30px; }
+
+  footer { background: #15110f; color: rgba(245,239,230,.7); padding: 30px 0; font-size: 14px; border-top: 3px solid var(--gold); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer b { color: var(--gold-light); font-weight: 600; }
+  footer a { color: var(--gold-light); }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+  @media (max-width: 960px) {
+    .nav-links { display: none; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 40px; }
+    .shield { max-width: 300px; }
+    .problem { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 680px) {
+    body { font-size: 16px; }
+    .wrap { padding: 0 16px; }
+    .hero { padding: 48px 0 72px; }
+    .section { padding: 80px 0; }
+    .head { margin-bottom: 40px; }
+    .features, .steps { grid-template-columns: 1fr; }
+    .steps { gap: 28px; }
+    .feature, .p-card { padding: 26px 22px; }
+    .btn-lg { width: 100%; }
+    summary { font-size: 16.5px; padding: 20px 0; }
+    .tags span { font-size: 12px; }
+  }
+  @media (max-width: 420px) { .brand span { display: none; } }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a href="../" class="brand"><img src="../logo.ico" alt=""><span>kiemtrathue.vn</span></a>
+    <div class="nav-links">
+      <a href="../#tinh-nang">Phần mềm Quản lý Thuế</a>
+      <a href="./" class="active">Diệt virus Excel</a>
+      <a href="#hoi-dap">Hỏi đáp</a>
+    </div>
+    <a href="https://drive.google.com/file/d/19dU0FaFNlJyKtb8fT2Qvv5D2fXG4d_ws/view" target="_blank" rel="noopener" class="btn btn-primary btn-sm dl">Tải miễn phí</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="pill reveal"><i></i>Miễn phí · Dự án vì cộng đồng</div>
+      <h1 class="reveal">DietVirusExcel<em>Diệt virus Excel NEGS · FOXZ · LAROUX</em></h1>
+      <p class="sub reveal">Một file Excel nhiễm virus được gửi qua lại giữa các phòng ban, rồi lây sang cả trăm file khác. Diệt xong, vài hôm lại nhiễm. DietVirusExcel giúp anh chị quét, diệt đúng phần nhiễm và chặn virus quay lại.</p>
+      <div class="reveal">
+        <a href="https://drive.google.com/file/d/19dU0FaFNlJyKtb8fT2Qvv5D2fXG4d_ws/view" target="_blank" rel="noopener" class="btn btn-primary btn-lg dl">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Tải miễn phí
+        </a>
+        <p class="dl-meta"><b>Phiên bản 1.0</b> · Windows 10/11 · Không cần cài đặt (1 file .exe) · Cần có Microsoft Excel</p>
+      </div>
+    </div>
+    <div class="shield reveal" aria-hidden="true">
+      <svg viewBox="0 0 200 230">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b01e21"/><stop offset="1" stop-color="#7d1215"/></linearGradient>
+        </defs>
+        <path d="M100 6 L186 38 V108 C186 164 148 204 100 224 C52 204 14 164 14 108 V38 Z" fill="url(#g1)" stroke="#d9a521" stroke-width="5"/>
+        <rect x="62" y="70" width="76" height="92" rx="8" fill="#fff"/>
+        <path d="M118 70 V92 H138" fill="#f3f1ec" stroke="#e7e3da" stroke-width="2"/>
+        <text x="100" y="128" text-anchor="middle" font-family="Be Vietnam Pro, Arial" font-size="30" font-weight="800" fill="#1e7a46">X</text>
+        <circle cx="140" cy="158" r="22" fill="#1e7a46" stroke="#fff" stroke-width="4"/>
+        <polyline points="130,158 137,165 151,150" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="tags"><span><s>NEGS</s></span><span><s>FOXZ</s></span><span><s>LAROUX</s></span></div>
+    </div>
+  </div>
+</header>
+
+<!-- VẤN ĐỀ -->
+<section class="section white">
+  <div class="wrap">
+    <div class="head center narrow">
+      <h2 class="title reveal">Vì sao virus Excel<br><em>diệt mãi không hết?</em></h2>
+    </div>
+    <div class="problem">
+      <div class="p-card reveal"><b>Lây qua từng file gửi đi</b><p>Virus macro nằm trong file Excel. Mỗi lần file được gửi qua email, Zalo, USB, nó theo sang máy khác.</p></div>
+      <div class="p-card reveal"><b>Ẩn trong thư mục khởi động</b><p>Nhiều virus tự chép vào thư mục XLSTART. Cứ mở Excel là chúng chạy theo và lây sang file đang mở.</p></div>
+      <div class="p-card reveal"><b>Diệt vội thì mất dữ liệu</b><p>Xóa hết macro hay xóa luôn file thì virus đi, nhưng công thức, macro sạch và dữ liệu của anh chị cũng đi theo.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TÍNH NĂNG -->
+<section class="section" id="tinh-nang">
+  <div class="wrap">
+    <div class="head center narrow">
+      <h2 class="title reveal">Quét kỹ. Diệt đúng chỗ.<br><em>Chặn đường quay lại.</em></h2>
+    </div>
+    <div class="features">
+      <div class="feature reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+        <h3>Quét an toàn</h3>
+        <p>Đọc trực tiếp cấu trúc file, không mở bằng Excel, nên virus không có cơ hội kích hoạt trong lúc quét.</p>
+        <ul><li>Hỗ trợ .xls, .xlsm, .xlsb, .xlam…</li><li>Nhận ra cả file bị đổi đuôi</li></ul>
+      </div>
+      <div class="feature reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3>Phát hiện kỹ</h3>
+        <p>Tìm ra những dạng mã độc khó thấy bằng mắt thường.</p>
+        <ul><li>Mã độc bị che giấu (VBA stomping)</li><li>Module ẩn</li><li>Macro Excel 4.0</li></ul>
+      </div>
+      <div class="feature reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><polyline points="9 15 11 17 15 13"/></svg></div>
+        <h3>Diệt đúng phần nhiễm</h3>
+        <p>Chỉ gỡ phần bị nhiễm, giữ lại những gì của anh chị.</p>
+        <ul><li>Giữ nguyên dữ liệu và macro sạch</li><li>Tự sao lưu file gốc trước khi diệt</li><li>Quét lại để xác nhận đã sạch</li></ul>
+      </div>
+      <div class="feature reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div>
+        <h3>Tiêm vaccine</h3>
+        <p>Dọn chỗ virus hay ẩn nấp và chặn đường tái nhiễm.</p>
+        <ul><li>Dọn thư mục khởi động Excel (XLSTART)</li><li>Chặn virus ghi file</li><li>Đặt mức bảo mật macro phù hợp</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CÁCH DÙNG -->
+<section class="section white" id="cach-dung">
+  <div class="wrap">
+    <div class="head center narrow">
+      <h2 class="title reveal">Dùng trong <em>3 bước</em>.</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><h3>Tải về</h3><p>Bấm <b>Tải miễn phí</b> để tải file .exe về máy. Không cần cài đặt.</p></div>
+      <div class="step reveal"><h3>Tiêm vaccine</h3><p>Mở file vừa tải, bấm <b>Tiêm vaccine</b> để dọn XLSTART và chặn tái nhiễm.</p></div>
+      <div class="step reveal"><h3>Quét &amp; Diệt</h3><p>Bấm <b>Quét &amp; Diệt</b> để tìm và diệt virus trong file Excel. File gốc được tự sao lưu.</p></div>
+    </div>
+    <div class="notice reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <div>
+        <p><b>Windows báo "Windows protected your PC"?</b> Bấm <b>More info</b> → <b>Run anyway</b>.</p>
+        <p><b>Windows báo "Windows cannot access…"?</b> Chuột phải vào file → <b>Properties</b> → tích <b>Unblock</b> → OK. Hoặc cho phép file này trong phần mềm diệt virus đang dùng.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HỎI ĐÁP -->
+<section class="section" id="hoi-dap">
+  <div class="wrap">
+    <div class="head center narrow">
+      <h2 class="title reveal">Câu hỏi thường gặp.</h2>
+    </div>
+    <div class="faq">
+      <details class="reveal"><summary>Windows chặn không cho chạy file, phải làm sao?</summary>
+        <p>Đây là cảnh báo thường gặp với phần mềm mới chưa phổ biến. Nếu thấy "Windows protected your PC", bấm More info → Run anyway. Nếu thấy "Windows cannot access…", chuột phải vào file → Properties → tích Unblock → OK, hoặc thêm file vào danh sách cho phép của phần mềm diệt virus đang dùng. Chỉ nên làm vậy với file tải đúng từ đường link trên trang này.</p></details>
+      <details class="reveal"><summary>Diệt virus có làm mất dữ liệu không?</summary>
+        <p>Phần mềm chỉ gỡ phần bị nhiễm, giữ nguyên dữ liệu và các macro sạch. Trước khi diệt, file gốc được tự động sao lưu, sau đó phần mềm quét lại để xác nhận file đã sạch. Dù vậy, với file quan trọng anh chị vẫn nên giữ thêm một bản sao riêng.</p></details>
+      <details class="reveal"><summary>Có cần cài đặt không?</summary>
+        <p>Không. Phần mềm là một file .exe duy nhất, tải về là chạy được trên Windows 10 và 11.</p></details>
+      <details class="reveal"><summary>Có cần Microsoft Excel không?</summary>
+        <p>Bước quét đọc trực tiếp cấu trúc file nên không mở Excel. Để dùng chức năng diệt, máy cần có Microsoft Excel.</p></details>
+      <details class="reveal"><summary>Phần mềm có mất phí không?</summary>
+        <p>Hoàn toàn miễn phí. DietVirusExcel là dự án vì cộng đồng của kiemtrathue.vn.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- GIỚI THIỆU PHẦN MỀM CHÍNH -->
+<section class="section cross">
+  <div class="wrap narrow center">
+    <p class="eyebrow reveal">Cũng từ kiemtrathue.vn</p>
+    <h2 class="title reveal">Anh chị là Công chức Thuế?<br><em>Còn một phần mềm dành riêng cho anh chị.</em></h2>
+    <p class="sub reveal">Phần mềm Tự động hóa nghiệp vụ quản lý Thuế: tải dữ liệu, phân tích rủi ro và lập hồ sơ kiểm tra tự động ngay trong Excel. Để anh chị dành thời gian cho những việc quan trọng hơn.</p>
+    <ul class="reveal">
+      <li>Phân tích 5 năm theo sắc thuế</li>
+      <li>28 tiêu chí rủi ro</li>
+      <li>Báo cáo 360° NNT</li>
+      <li>Cưỡng chế nợ thuế</li>
+    </ul>
+    <a href="../" class="btn btn-gold reveal" id="to-main">Tìm hiểu phần mềm Quản lý Thuế →</a>
+  </div>
+</section>
+
+<!-- TẢI LẦN CUỐI -->
+<section class="section final">
+  <div class="wrap narrow">
+    <h2 class="title reveal">Sẵn sàng làm sạch<br><em>file Excel của anh chị?</em></h2>
+    <p class="sub reveal">Miễn phí. Không cần cài đặt.</p>
+    <a href="https://drive.google.com/file/d/19dU0FaFNlJyKtb8fT2Qvv5D2fXG4d_ws/view" target="_blank" rel="noopener" class="btn btn-primary btn-lg dl reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Tải DietVirusExcel
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span><b>Nghiên cứu và phát triển bởi kiemtrathue.vn - Dự án vì cộng đồng</b></span>
+    <span>Hỗ trợ kỹ thuật (Zalo): <a href="https://zalo.me/0845053702" target="_blank" rel="noopener">0845 053 702</a></span>
+  </div>
+</footer>
+
+<script>
+function track(name, params) { try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {} }
+document.querySelectorAll('a.dl').forEach(a => a.addEventListener('click', () => {
+  track('tai_diet_virus', { vi_tri: a.closest('nav') ? 'menu' : a.closest('header') ? 'dau_trang' : 'cuoi_trang' });
+}));
+document.getElementById('to-main').addEventListener('click', () => track('tu_dietvirus_sang_trang_chu'));
+document.querySelectorAll('a[href*="zalo.me"]').forEach(a => a.addEventListener('click', () => track('nhan_zalo', { trang: 'diet_virus' })));
+
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: .12 }) : null;
+document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+</script>
+</body>
+</html>

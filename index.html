@@ -92,10 +92,28 @@
   .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
   .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; font-weight: 700; font-size: 16px; color: var(--ink); }
   .brand img { width: 26px; height: 26px; }
-  .nav-links { display: flex; gap: 30px; }
+  .nav-links { display: flex; gap: 30px; align-items: center; }
   .nav-links a { text-decoration: none; color: var(--ink-2); font-size: 14px; }
   .nav-links a:hover { color: var(--ink); }
   .nav-actions { display: flex; gap: 8px; align-items: center; }
+
+  /* Banner thông báo + menu Công cụ */
+  .announce { background: #15110f; color: #f5efe6; font-size: 14px; }
+  .announce .wrap { display: flex; align-items: center; justify-content: center; gap: 14px; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; text-align: center; }
+  .announce b { color: var(--gold-light); font-weight: 600; }
+  .announce a { display: inline-flex; align-items: center; gap: 4px; padding: 5px 12px; border-radius: 999px; background: var(--gold); color: #1b1206; font-weight: 700; font-size: 13px; text-decoration: none; white-space: nowrap; }
+  .announce a:hover { background: var(--gold-light); }
+  .dd { position: relative; }
+  .dd summary { list-style: none; cursor: pointer; color: var(--ink-2); font-size: 14px; display: inline-flex; align-items: center; gap: 4px; padding: 0; font-weight: 400; }
+  .dd summary::-webkit-details-marker { display: none; }
+  .dd summary::after { content: "▾"; font-size: 11px; transform: none; color: inherit; }
+  .dd[open] summary::after { transform: none; }
+  .dd summary:hover { color: var(--ink); }
+  .dd-menu { position: absolute; top: calc(100% + 14px); left: -14px; min-width: 230px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 8px; box-shadow: 0 20px 40px -16px rgba(0,0,0,.2); }
+  .dd-menu a { display: block; padding: 10px 12px; border-radius: 10px; color: var(--ink) !important; font-size: 14px; }
+  .dd-menu a small { display: block; color: var(--ink-3); font-size: 12.5px; }
+  .dd-menu a:hover { background: var(--surface-2); }
+  details.dd { border: 0 !important; }
   .nav-actions .btn-ghost { border-color: var(--line); color: var(--ink); }
 
   /* ---------- Hero ---------- */
@@ -406,6 +424,13 @@
 <body>
 
 <!-- ============ NAV ============ -->
+<div class="announce">
+  <div class="wrap">
+    <span>📢 Ra mắt dự án vì cộng đồng: <b>Phần mềm diệt virus Excel NEGS/FOXZ/LAROUX miễn phí</b></span>
+    <a href="diet-virus-excel/" id="announce-link">Xem &amp; tải ngay →</a>
+  </div>
+</div>
+
 <nav class="nav">
   <div class="wrap">
     <a href="#top" class="brand"><img src="logo.ico" alt=""><span>kiemtrathue.vn</span></a>
@@ -414,6 +439,12 @@
       <a href="#demo">Giao diện</a>
       <a href="#so-sanh">So sánh</a>
       <a href="#hoi-dap">Hỏi đáp</a>
+      <details class="dd">
+        <summary>Công cụ</summary>
+        <div class="dd-menu">
+          <a href="diet-virus-excel/">Diệt virus Excel<small>NEGS · FOXZ · LAROUX · Miễn phí</small></a>
+        </div>
+      </details>
     </div>
     <div class="nav-actions">
       <button onclick="openOfflineModal()" class="btn btn-ghost btn-sm"><span><span class="lg">Lấy </span>Key Offline</span></button>
@@ -768,7 +799,7 @@
 <footer>
   <div class="wrap">
     <span>© 2026 kiemtrathue.vn · Phát triển bởi đội ngũ Công chức Thuế tâm huyết</span>
-    <span>Hỗ trợ kỹ thuật (Zalo): <b>0845 053 702</b></span>
+    <span>Công cụ miễn phí: <a href="diet-virus-excel/" style="color:var(--gold-light)">Diệt virus Excel</a> · Hỗ trợ kỹ thuật (Zalo): <b>0845 053 702</b></span>
   </div>
 </footer>
 
@@ -1012,7 +1043,11 @@ document.addEventListener('click', e => {
   else if (href.includes('zalo.me')) track('nhan_zalo');
   else if (href === '#kich-hoat') track('bam_nang_cap_vip');
   else if ((a.getAttribute('onclick') || '').includes('openOfflineModal')) track('mo_key_offline');
+  else if (href.includes('diet-virus-excel')) track('xem_diet_virus', { vi_tri: a.id === 'announce-link' ? 'banner' : a.closest('nav') ? 'menu' : 'chan_trang' });
 }, true);
+
+// Đóng menu Công cụ khi bấm ra ngoài
+document.addEventListener('click', e => { document.querySelectorAll('details.dd[open]').forEach(d => { if (!d.contains(e.target)) d.removeAttribute('open'); }); });
 
 /* ---------- Motion ---------- */
 renderGallery();
