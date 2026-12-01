@@ -127,6 +127,16 @@
   .lightbox img { max-width: 100%; max-height: 100%; border-radius: 10px; }
   .lb-close { position: absolute; top: 14px; right: 14px; width: 46px; height: 46px; border-radius: 50%; border: 0; background: rgba(255,255,255,.14); color: #fff; font-size: 26px; cursor: pointer; }
 
+  .whatsnew { padding: 0 0 96px; }
+  .wn-card { max-width: 1000px; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--gold); border-radius: 22px; padding: 34px 36px; box-shadow: 0 30px 60px -35px rgba(30,20,10,.25); }
+  .wn-head { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
+  .wn-head h2 { font-size: clamp(22px, 2.6vw, 28px); letter-spacing: -.02em; }
+  .wn-badge { font-size: 12px; font-weight: 800; letter-spacing: .08em; padding: 4px 10px; border-radius: 999px; background: var(--brand); color: #fff; }
+  .wn-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .wn-item b { display: block; font-size: 16.5px; margin-bottom: 6px; letter-spacing: -.01em; }
+  .wn-item p { font-size: 15px; color: var(--ink-2); line-height: 1.55; }
+  .wn-note { margin-top: 24px; padding-top: 18px; border-top: 1px dashed var(--line); font-size: 14.5px; color: var(--warm); font-weight: 600; }
+
   .section { padding: 112px 0; }
   .section.white { background: #fff; }
   .section.dark { background: #15110f; color: #f5efe6; }
@@ -196,6 +206,7 @@
   @media (max-width: 960px) {
     .nav-links { display: none; }
     .problem { grid-template-columns: 1fr; }
+    .wn-grid { grid-template-columns: 1fr; gap: 18px; }
     .panel { grid-template-columns: 1fr; gap: 28px; }
     .device { transform: none !important; }
   }
@@ -210,6 +221,8 @@
     .feature, .p-card { padding: 26px 22px; }
     .btn-lg { width: 100%; }
     .hero-stage { margin-top: 44px; }
+    .whatsnew { padding-bottom: 72px; }
+    .wn-card { padding: 26px 20px; }
     .device { border-radius: 10px; }
     .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 24px; }
     .tab { font-size: 13px; padding: 10px 4px; white-space: nowrap; }
@@ -255,6 +268,33 @@
     <p class="shot-cap">Ảnh chụp thật từ phần mềm · Chạm vào ảnh để phóng to</p>
   </div>
 </header>
+
+<!-- CÓ GÌ MỚI -->
+<section class="whatsnew" id="co-gi-moi">
+  <div class="wrap">
+    <div class="wn-card reveal">
+      <div class="wn-head">
+        <span class="wn-badge">MỚI</span>
+        <h2>Có gì mới ở phiên bản 1.1</h2>
+      </div>
+      <div class="wn-grid">
+        <div class="wn-item">
+          <b>🔧 Diệt được cả file Excel báo lỗi</b>
+          <p>Khắc phục lỗi “Office has detected a problem with this file”. Tool tự vượt qua chặn của Excel và tự sửa file hỏng để gỡ virus.</p>
+        </div>
+        <div class="wn-item">
+          <b>📂 Diệt ổn định hơn</b>
+          <p>Xử lý tốt file có tên tiếng Việt, đường dẫn dài, file chỉ đọc và file tải từ Internet, Zalo, email.</p>
+        </div>
+        <div class="wn-item">
+          <b>🗑 Tùy chọn xóa file không gỡ được virus</b>
+          <p>Xóa các file đã chọn, xóa nhanh tất cả file diệt lỗi, hoặc bật “Diệt lỗi thì tự xóa file”. File chỉ được chuyển vào thư mục cách ly, xóa nhầm vẫn khôi phục được.</p>
+        </div>
+      </div>
+      <p class="wn-note">Đã dùng bản 1.0? Anh chị tải lại bằng nút bên trên để dùng bản mới nhất.</p>
+    </div>
+  </div>
+</section>
 
 <!-- VẤN ĐỀ -->
 <section class="section white">
@@ -395,6 +435,10 @@
         <p>Không. Phần mềm là một file .exe duy nhất, tải về là chạy được trên Windows 10 và 11.</p></details>
       <details class="reveal"><summary>Có cần Microsoft Excel không?</summary>
         <p>Bước quét đọc trực tiếp cấu trúc file nên không mở Excel. Để dùng chức năng diệt, máy cần có Microsoft Excel.</p></details>
+      <details class="reveal"><summary>Không gỡ được virus khỏi file thì sao?</summary>
+        <p>Từ bản 1.1, anh chị có thể chọn xóa file nhiễm: xóa các file đã chọn, xóa nhanh tất cả file diệt lỗi, hoặc bật “Diệt lỗi thì tự xóa file”. File không bị xóa hẳn mà được chuyển vào thư mục cách ly, nên xóa nhầm vẫn khôi phục được.</p></details>
+      <details class="reveal"><summary>Excel báo “Office has detected a problem with this file”, có diệt được không?</summary>
+        <p>Có. Bản 1.1 đã khắc phục lỗi này: tool tự vượt qua chặn của Excel và tự sửa file hỏng để gỡ virus.</p></details>
       <details class="reveal"><summary>Phần mềm có gửi dữ liệu của tôi đi đâu không?</summary>
         <p>Không. Phần mềm chạy hoàn toàn trên máy của anh chị và không thu thập dữ liệu.</p></details>
       <details class="reveal"><summary>Phần mềm có mất phí không?</summary>
