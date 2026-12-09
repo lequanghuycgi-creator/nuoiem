@@ -327,36 +327,12 @@
   .alt-link:hover { border-style: solid; }
 
   /* Gửi lời cảm ơn cho mấy người */
-  .who { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #fff; }
-  .who-head, .who button { display: grid; grid-template-columns: 22px 1.25fr 1fr 1fr; gap: 10px; align-items: center; }
-  .who-head { padding: 9px 14px; background: var(--surface-2); font-size: 12.5px; font-weight: 600; color: var(--ink-3); }
-  .who-head span:nth-child(n+3), .who button .c-num { text-align: right; }
-  .who button { width: 100%; padding: 12px 14px; border: 0; border-top: 1px solid var(--line); background: #fff; font-family: inherit; color: var(--ink); text-align: left; cursor: pointer; transition: background .2s; }
-  .who button:hover { background: #fcf8ee; }
-  .who .dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #cfc8ba; position: relative; }
-  .who .c-name { font-weight: 600; font-size: 15px; }
-  .who .c-num { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .who .c-num small { display: block; font-size: 12px; font-weight: 500; color: var(--ok); }
-  .who .c-each { color: var(--ink-2); font-weight: 500; }
-  .who button.on { background: var(--brand-soft); }
-  .who button.on .dot { border-color: var(--brand); }
-  .who button.on .dot::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--brand); }
-  .who button.on .c-name, .who button.on .c-total { color: var(--brand); }
-  .who.locked button { cursor: default; }
-  .who.locked button:not(.on) { opacity: .4; }
-  .who .c-name, .who .c-num, .who .c-num small { white-space: nowrap; }
-  @media (max-width: 520px) {
-    .who-head, .who button { grid-template-columns: 1.25fr 1fr 1fr; gap: 8px; padding-left: 12px; padding-right: 12px; }
-    .who .dot, .who-head span:first-child { display: none; }
-    .who button.on { box-shadow: inset 4px 0 0 var(--brand); }
-    .who .c-name, .who .c-num { font-size: 14px; }
-    .who .c-num small { font-size: 11.5px; }
-  }
-  @media (max-width: 400px) {
-    .who-head, .who button { gap: 6px; padding-left: 10px; padding-right: 10px; }
-    .who .c-name, .who .c-num { font-size: 13px; }
-    .who .c-num small { font-size: 11px; white-space: normal; }
-  }
+  .who { width: 100%; padding: 14px 44px 14px 16px; border: 1px solid var(--line); border-radius: 12px; font-family: inherit; font-weight: 600; font-size: 16px; color: var(--ink); cursor: pointer;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a3191c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 14px center / 18px;
+    -webkit-appearance: none; appearance: none; transition: border-color .2s, box-shadow .2s; }
+  .who:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 4px rgba(163,25,28,.12); }
+  .who:disabled { background-color: var(--surface-2); color: var(--ink-2); cursor: default; }
+  .who-sum .save { color: var(--ok); font-weight: 600; white-space: nowrap; }
   .buy > * { min-width: 0; }
   .who-sum { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: var(--warm-soft); font-size: 14.5px; line-height: 1.5; color: var(--ink); }
   .who-sum b { color: var(--brand); }
@@ -758,10 +734,8 @@
         <h3>Nhận Key VIP</h3>
         <p>Điền thông tin để tạo mã QR thanh toán dành riêng cho anh chị.</p>
         <div class="field">
-          <label id="who-label">Chọn gói · dùng 1 năm</label>
-          <div class="who" id="who" role="radiogroup" aria-labelledby="who-label">
-            <div class="who-head"><span></span><span>Gói</span><span>Tổng</span><span>Mỗi người</span></div>
-          </div>
+          <label for="who">Chọn gói · dùng 1 năm</label>
+          <select class="who" id="who"></select>
           <div class="who-sum" id="who-sum"></div>
         </div>
         <div class="field">
@@ -1044,26 +1018,17 @@ const moiNguoi = n => {
   return (Math.abs(x - r) < 1 ? '' : '~') + vnd(Math.abs(x - r) < 1 ? x : r);
 };
 
-// Dựng bảng chọn gói từ LOI_CAM_ON
+// Dựng danh sách gói từ LOI_CAM_ON
 (function buildWho() {
-  const box = document.getElementById('who');
+  const sel = document.getElementById('who');
   Object.keys(LOI_CAM_ON).map(Number).forEach(n => {
-    const bot = Math.round((LOI_CAM_ON[1] - LOI_CAM_ON[n] / n) / 1000) * 1000;
-    const b = document.createElement('button');
-    b.type = 'button'; b.dataset.n = n; b.setAttribute('role', 'radio');
-    b.innerHTML = '<span class="dot"></span><span class="c-name">' + tenGoi(n) + '</span>' +
-      '<span class="c-num c-total">' + vnd(LOI_CAM_ON[n]) + '</span>' +
-      '<span class="c-num c-each">' + moiNguoi(n) + (n > 1 ? '<small>tiết kiệm ~' + vnd(bot) + '</small>' : '') + '</span>';
-    box.appendChild(b);
+    sel.add(new Option(tenGoi(n) + ' · ' + vnd(LOI_CAM_ON[n]), n));
   });
 })();
 
 function renderWho() {
   selectedPackageAmount = LOI_CAM_ON[soNguoi];
-  document.querySelectorAll('#who button').forEach(b => {
-    const on = +b.dataset.n === soNguoi;
-    b.classList.toggle('on', on); b.setAttribute('aria-checked', on);
-  });
+  document.getElementById('who').value = soNguoi;
   const sum = document.getElementById('who-sum');
   const label = document.getElementById('plan-label');
   const amount = document.getElementById('plan-amount');
@@ -1075,16 +1040,16 @@ function renderWho() {
     label.textContent = 'Gói cá nhân · 1 năm';
     note.textContent = 'Chưa đến 2.500đ mỗi ngày. Thanh toán một lần qua QR ngân hàng, nhận key tự động.';
   } else {
+    const save = Math.round((LOI_CAM_ON[1] - LOI_CAM_ON[soNguoi] / soNguoi) / 1000) * 1000;
     sum.innerHTML = '<b>' + tenGoi(soNguoi) + ':</b> ' + vnd(selectedPackageAmount) + ' · ' + soNguoi + ' key riêng, dùng 1 năm.' +
+      '<br>Mỗi người ' + moiNguoi(soNguoi) + ' · <span class="save">tiết kiệm ~' + vnd(save) + '</span>' +
       '<small>' + (soNguoi === 5 ? 'Nhóm 5 người, tác giả xin nhận phần của 4 🙏 ' : '') + 'Một người đại diện chuyển khoản, toàn bộ key gửi về email người đại diện.</small>';
     label.textContent = tenGoi(soNguoi) + ' · 1 năm';
     note.textContent = soNguoi + ' key riêng, mỗi người dùng trên máy của mình. Một người đại diện chuyển khoản qua QR, nhận đủ key tự động.';
   }
 }
-document.getElementById('who').addEventListener('click', e => {
-  const b = e.target.closest('button');
-  if (!b || document.getElementById('who').classList.contains('locked')) return;
-  soNguoi = +b.dataset.n;
+document.getElementById('who').addEventListener('change', e => {
+  soNguoi = +e.target.value;
   renderWho();
   track('chon_so_nguoi', { so_nguoi: soNguoi });
 });
@@ -1124,7 +1089,7 @@ function generateQR() {
     else if (soNguoi > 1) throw new Error('server-chua-ho-tro-nhom');
     const n = data.soNguoi || 1;
     btn.textContent = "Đã tạo mã QR";
-    document.getElementById('who').classList.add('locked');
+    document.getElementById('who').disabled = true;
     document.getElementById('qr-amount').innerHTML = (n > 1 ? tenGoi(n) + ': ' : 'Số tiền: ') + '<b>' + vnd(selectedPackageAmount) + '</b>';
     document.getElementById('qr-keys').textContent = n > 1 ? n + ' Key VIP' : 'Key VIP';
     btn.classList.remove('ready'); btn.classList.add('done');
