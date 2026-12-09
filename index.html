@@ -352,10 +352,10 @@
     .who .c-name, .who .c-num { font-size: 14px; }
     .who .c-num small { font-size: 11.5px; }
   }
-  @media (max-width: 380px) {
+  @media (max-width: 400px) {
     .who-head, .who button { gap: 6px; padding-left: 10px; padding-right: 10px; }
     .who .c-name, .who .c-num { font-size: 13px; }
-    .who .c-num small { font-size: 10.5px; }
+    .who .c-num small { font-size: 11px; white-space: normal; }
   }
   .buy > * { min-width: 0; }
   .who-sum { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: var(--warm-soft); font-size: 14.5px; line-height: 1.5; color: var(--ink); }
@@ -1053,7 +1053,7 @@ const moiNguoi = n => {
     b.type = 'button'; b.dataset.n = n; b.setAttribute('role', 'radio');
     b.innerHTML = '<span class="dot"></span><span class="c-name">' + tenGoi(n) + '</span>' +
       '<span class="c-num c-total">' + vnd(LOI_CAM_ON[n]) + '</span>' +
-      '<span class="c-num c-each">' + moiNguoi(n) + (n > 1 ? '<small>bớt ~' + vnd(bot) + '</small>' : '') + '</span>';
+      '<span class="c-num c-each">' + moiNguoi(n) + (n > 1 ? '<small>tiết kiệm ~' + vnd(bot) + '</small>' : '') + '</span>';
     box.appendChild(b);
   });
 })();
