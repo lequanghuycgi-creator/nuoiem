@@ -326,6 +326,22 @@
   .alt-link b { color: var(--brand); }
   .alt-link:hover { border-style: solid; }
 
+  /* Gửi lời cảm ơn cho mấy người */
+  .who { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .who button { padding: 10px 4px 9px; border: 1px solid var(--line); border-radius: 12px; background: #fff; font-family: inherit; color: var(--ink-2); cursor: pointer; line-height: 1.15; transition: border-color .2s, background .2s, color .2s; }
+  .who button b { display: block; font-size: 19px; font-weight: 800; color: var(--ink); }
+  .who button span { font-size: 12.5px; }
+  .who button:hover { border-color: var(--gold); }
+  .who button.on { border-color: var(--brand); background: var(--brand-soft); color: var(--brand-ink); box-shadow: 0 0 0 3px rgba(163,25,28,.1); }
+  .who button.on b { color: var(--brand); }
+  .who.locked button { cursor: default; }
+  .who.locked button:not(.on) { opacity: .45; }
+  .who-sum { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: var(--warm-soft); font-size: 14.5px; line-height: 1.5; color: var(--ink); }
+  .who-sum b { color: var(--brand); }
+  .who-sum small { display: block; margin-top: 4px; font-size: 13.5px; color: var(--ink-2); }
+  .qr-amount { margin: -6px 0 14px; font-size: 15px; color: var(--ink); }
+  .qr-amount b { color: var(--brand); font-size: 18px; }
+
   #qr-container { display: none; margin-top: 26px; padding-top: 26px; border-top: 1px dashed var(--line); text-align: center; }
   #qr-container h3 { font-size: 19px; margin-bottom: 6px; }
   #qr-container p { color: var(--ink-2); font-size: 15px; margin-bottom: 18px; }
@@ -704,10 +720,10 @@
     <p class="sub reveal d1" style="max-width:620px;margin:18px auto 0">Mỗi lượt nâng cấp giúp tác giả có thêm thời gian cập nhật theo quy trình mới và phát triển các phân hệ tiếp theo.</p>
     <div class="buy">
       <div class="plan reveal">
-        <div class="p-label">Gói 1 năm</div>
+        <div class="p-label" id="plan-label">Gói 1 năm</div>
         <h3>Phiên bản VIP đầy đủ</h3>
-        <div class="amount">899.000đ <small>/ năm</small></div>
-        <p class="note">Chưa đến 2.500đ mỗi ngày. Thanh toán một lần qua QR ngân hàng, nhận key tự động.</p>
+        <div class="amount" id="plan-amount">899.000đ <small>/ năm</small></div>
+        <p class="note" id="plan-note">Chưa đến 2.500đ mỗi ngày. Thanh toán một lần qua QR ngân hàng, nhận key tự động.</p>
         <ul>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Mở khóa toàn bộ phân hệ Kiểm tra, Quản lý nợ, Tiện ích</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Phân tích rủi ro 28 tiêu chí, báo cáo 360 độ NNT</li>
@@ -719,6 +735,17 @@
       <div class="card reveal d1">
         <h3>Nhận Key VIP</h3>
         <p>Điền thông tin để tạo mã QR thanh toán dành riêng cho anh chị.</p>
+        <div class="field">
+          <label id="who-label">Anh chị gửi lời cảm ơn cho</label>
+          <div class="who" id="who" role="radiogroup" aria-labelledby="who-label">
+            <button type="button" class="on" data-n="1" role="radio" aria-checked="true"><b>1</b><span>người</span></button>
+            <button type="button" data-n="2" role="radio" aria-checked="false"><b>2</b><span>người</span></button>
+            <button type="button" data-n="3" role="radio" aria-checked="false"><b>3</b><span>người</span></button>
+            <button type="button" data-n="4" role="radio" aria-checked="false"><b>4</b><span>người</span></button>
+            <button type="button" data-n="5" role="radio" aria-checked="false"><b>5</b><span>người</span></button>
+          </div>
+          <div class="who-sum" id="who-sum"></div>
+        </div>
         <div class="field">
           <label for="phone">Số điện thoại</label>
           <input type="tel" id="phone" placeholder="Ví dụ: 0912345678" maxlength="10" inputmode="numeric"
@@ -736,7 +763,8 @@
 
         <div id="qr-container">
           <h3>Quét mã bằng app ngân hàng</h3>
-          <p>Key VIP sẽ được gửi về email của anh chị trong 1–2 phút.<br>Nhớ kiểm tra cả thư mục <b>Spam</b> nếu chưa thấy.</p>
+          <p class="qr-amount" id="qr-amount"></p>
+          <p><span id="qr-keys">Key VIP</span> sẽ được gửi về email của anh chị trong 1–2 phút.<br>Nhớ kiểm tra cả thư mục <b>Spam</b> nếu chưa thấy.</p>
           <img id="qr-img" src="" alt="Mã QR thanh toán">
           <div class="warn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
@@ -985,7 +1013,44 @@ function submitOfflineSearch(e) {
 }
 
 /* ---------- VIP payment ---------- */
-let selectedPackageAmount = 899000;
+// Số tiền hiển thị trước khi tạo QR. Số tiền thật trên QR do Apps Script trả về (nguồn duy nhất).
+const LOI_CAM_ON = { 1: 899000, 2: 1699000, 3: 2399000, 4: 2999000, 5: 3596000 };
+let soNguoi = 1;
+let selectedPackageAmount = LOI_CAM_ON[1];
+const vnd = n => n.toLocaleString('vi-VN') + 'đ';
+
+function renderWho() {
+  selectedPackageAmount = LOI_CAM_ON[soNguoi];
+  document.querySelectorAll('#who button').forEach(b => {
+    const on = +b.dataset.n === soNguoi;
+    b.classList.toggle('on', on); b.setAttribute('aria-checked', on);
+  });
+  const sum = document.getElementById('who-sum');
+  const label = document.getElementById('plan-label');
+  const amount = document.getElementById('plan-amount');
+  const note = document.getElementById('plan-note');
+  if (soNguoi === 1) {
+    sum.innerHTML = 'Lời cảm ơn của anh chị: <b>' + vnd(selectedPackageAmount) + '</b> · dùng 1 năm.' +
+      '<small>Cùng phòng, cùng đội dùng chung? Anh chị có thể gửi lời cảm ơn chung, càng nhiều anh chị em thì phần mỗi người càng nhẹ.</small>';
+    label.textContent = 'Gói 1 năm';
+    amount.innerHTML = vnd(selectedPackageAmount) + ' <small>/ năm</small>';
+    note.textContent = 'Chưa đến 2.500đ mỗi ngày. Thanh toán một lần qua QR ngân hàng, nhận key tự động.';
+  } else {
+    sum.innerHTML = 'Lời cảm ơn của ' + soNguoi + ' anh chị em: <b>' + vnd(selectedPackageAmount) + '</b> · mỗi người một key riêng, dùng 1 năm.' +
+      '<small>' + (soNguoi === 5 ? '5 anh chị em, tác giả xin nhận phần của 4 🙏' : 'Càng nhiều anh chị em, phần mỗi người càng nhẹ.') + ' Toàn bộ key gửi về email người đại diện.</small>';
+    label.textContent = 'Lời cảm ơn chung · ' + soNguoi + ' anh chị em';
+    amount.innerHTML = vnd(selectedPackageAmount) + ' <small>/ năm</small>';
+    note.textContent = soNguoi + ' key riêng, mỗi người dùng trên máy của mình. Một người đại diện chuyển khoản qua QR, nhận đủ key tự động.';
+  }
+}
+document.getElementById('who').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b || document.getElementById('who').classList.contains('locked')) return;
+  soNguoi = +b.dataset.n;
+  renderWho();
+  track('chon_so_nguoi', { so_nguoi: soNguoi });
+});
+renderWho();
 const phoneRegex = /^0[35789]\d{8}$/;
 const isEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 
@@ -1012,20 +1077,29 @@ function generateQR() {
   fetch(API_URL, {
     method: "POST",
     headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify({ action: "saveInfo", phone: phone, email: email })
+    body: JSON.stringify({ action: "saveInfo", phone: phone, email: email, soNguoi: soNguoi })
   })
   .then(r => r.json())
   .then(data => {
+    // Số tiền lấy từ Apps Script. Nếu máy chủ chưa cập nhật bảng lời cảm ơn mà khách chọn nhiều người -> không tạo QR.
+    if (data.amount) selectedPackageAmount = data.amount;
+    else if (soNguoi > 1) throw new Error('server-chua-ho-tro-nhom');
+    const n = data.soNguoi || 1;
     btn.textContent = "Đã tạo mã QR";
+    document.getElementById('who').classList.add('locked');
+    document.getElementById('qr-amount').innerHTML = (n > 1 ? 'Lời cảm ơn của ' + n + ' anh chị em: ' : 'Số tiền: ') + '<b>' + vnd(selectedPackageAmount) + '</b>';
+    document.getElementById('qr-keys').textContent = n > 1 ? n + ' Key VIP' : 'Key VIP';
     btn.classList.remove('ready'); btn.classList.add('done');
     const qrUrl = `https://img.vietqr.io/image/${data.bankId}-${data.accountNo}-compact2.png?amount=${selectedPackageAmount}&addInfo=${encodeURIComponent(data.phrase + ' ' + phone)}`;
     document.getElementById('qr-img').src = qrUrl;
     document.getElementById('qr-container').style.display = 'block';
-    track('tao_ma_qr', { value: selectedPackageAmount, currency: 'VND' });
+    track('tao_ma_qr', { value: selectedPackageAmount, currency: 'VND', so_nguoi: n });
     setTimeout(() => document.getElementById('qr-container').scrollIntoView({ behavior: 'smooth', block: 'center' }), 300);
   })
-  .catch(() => {
-    alert("Chưa kết nối được máy chủ. Vui lòng thử lại.");
+  .catch(err => {
+    alert(err && err.message === 'server-chua-ho-tro-nhom'
+      ? "Phần gửi lời cảm ơn chung đang được cập nhật. Anh chị vui lòng nhắn Zalo 0845 053 702 để được hỗ trợ."
+      : "Chưa kết nối được máy chủ. Vui lòng thử lại.");
     btn.textContent = "Tạo mã QR thanh toán";
     btn.disabled = false;
   });
