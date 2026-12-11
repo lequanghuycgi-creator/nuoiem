@@ -440,8 +440,8 @@
 <!-- ============ NAV ============ -->
 <div class="announce">
   <div class="wrap">
-    <span>📢 Ra mắt dự án vì cộng đồng: <b>Phần mềm diệt virus Excel NEGS/FOXZ/LAROUX miễn phí</b></span>
-    <a href="diet-virus-excel/" id="announce-link">Xem &amp; tải ngay →</a>
+    <span>🚀 Sắp ra mắt dự án vì cộng đồng: <b>TaxConnect – Nhắn tin, gửi file trong mạng nội bộ ngành Thuế</b></span>
+    <a href="taxconnect/" id="announce-link">Xem giới thiệu →</a>
   </div>
 </div>
 
@@ -1123,7 +1123,7 @@ document.addEventListener('click', e => {
   else if (href === '#kich-hoat') track('bam_nang_cap_vip');
   else if ((a.getAttribute('onclick') || '').includes('openOfflineModal')) track('mo_key_offline');
   else if (href.includes('diet-virus-excel')) track('xem_diet_virus', { vi_tri: a.id === 'announce-link' ? 'banner' : a.closest('nav') ? 'menu' : 'chan_trang' });
-  else if (href.includes('taxconnect')) track('xem_taxconnect', { vi_tri: a.closest('nav') ? 'menu' : 'chan_trang' });
+  else if (href.includes('taxconnect')) track('xem_taxconnect', { vi_tri: a.id === 'announce-link' ? 'banner' : a.closest('nav') ? 'menu' : 'chan_trang' });
 }, true);
 
 // Đóng menu Công cụ khi bấm ra ngoài
