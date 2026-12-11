@@ -457,6 +457,7 @@
         <summary>Công cụ</summary>
         <div class="dd-menu">
           <a href="diet-virus-excel/">Diệt virus Excel<small>NEGS · FOXZ · LAROUX · Miễn phí</small></a>
+          <a href="taxconnect/">TaxConnect<small>Nhắn tin mạng nội bộ · Sắp ra mắt</small></a>
         </div>
       </details>
     </div>
@@ -819,7 +820,7 @@
 <footer>
   <div class="wrap">
     <span>© 2026 kiemtrathue.vn · Phát triển bởi đội ngũ Công chức Thuế tâm huyết</span>
-    <span>Công cụ miễn phí: <a href="diet-virus-excel/" style="color:var(--gold-light)">Diệt virus Excel</a> · Hỗ trợ kỹ thuật (Zalo): <b>0845 053 702</b></span>
+    <span>Công cụ miễn phí: <a href="diet-virus-excel/" style="color:var(--gold-light)">Diệt virus Excel</a> · <a href="taxconnect/" style="color:var(--gold-light)">TaxConnect (sắp ra mắt)</a> · Hỗ trợ kỹ thuật (Zalo): <b>0845 053 702</b></span>
   </div>
 </footer>
 
@@ -1122,6 +1123,7 @@ document.addEventListener('click', e => {
   else if (href === '#kich-hoat') track('bam_nang_cap_vip');
   else if ((a.getAttribute('onclick') || '').includes('openOfflineModal')) track('mo_key_offline');
   else if (href.includes('diet-virus-excel')) track('xem_diet_virus', { vi_tri: a.id === 'announce-link' ? 'banner' : a.closest('nav') ? 'menu' : 'chan_trang' });
+  else if (href.includes('taxconnect')) track('xem_taxconnect', { vi_tri: a.closest('nav') ? 'menu' : 'chan_trang' });
 }, true);
 
 // Đóng menu Công cụ khi bấm ra ngoài

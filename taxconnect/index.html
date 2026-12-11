@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaxConnect – Nhắn tin, gửi file trong mạng nội bộ ngành Thuế (sắp ra mắt) | kiemtrathue.vn</title>
+<meta name="description" content="TaxConnect: phần mềm nhắn tin, gửi file trong mạng nội bộ ngành Thuế. Không cần Internet, không cần máy chủ, 1 file .exe không cài đặt, miễn phí. Dự án vì cộng đồng đang thử nghiệm, sắp triển khai.">
+<meta name="keywords" content="TaxConnect, nhắn tin mạng nội bộ, chat LAN, gửi file mạng LAN, ngành Thuế, kiemtrathue">
+<link rel="canonical" href="https://kiemtrathue.vn/taxconnect/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TaxConnect – Nhắn tin, gửi file trong mạng nội bộ ngành Thuế">
+<meta property="og:description" content="Mạng chặn Internet? Vẫn nhắn tin, gửi file tức thì. Dự án vì cộng đồng của kiemtrathue.vn, sắp triển khai.">
+<meta property="og:url" content="https://kiemtrathue.vn/taxconnect/">
+<meta property="og:image" content="https://kiemtrathue.vn/taxconnect/img/og.jpg">
+<meta property="og:locale" content="vi_VN">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9BPJ2B3L2L"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-9BPJ2B3L2L');
+</script>
+<link rel="icon" href="../logo.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #fbfaf7; --surface: #fff; --surface-2: #f3f1ec; --line: #e7e3da;
+    --ink: #16191f; --ink-2: #4b5260; --ink-3: #868c97;
+    --brand: #a3191c; --brand-ink: #7d1215; --brand-soft: #fbeceb;
+    --gold: #d9a521; --gold-light: #f4d27a; --warm: #96660a; --warm-soft: #fbf2d9;
+    --ok: #1e7a46; --ok-soft: #e6f3ea;
+    --wrap: 1160px; --ease: cubic-bezier(.2,.7,.2,1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Be Vietnam Pro', system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; font-size: 17px; -webkit-font-smoothing: antialiased; }
+  img, svg { display: block; }
+  a { color: inherit; }
+  section { scroll-margin-top: 70px; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+  .narrow { max-width: 820px; margin: 0 auto; }
+  .center { text-align: center; }
+
+  .title { font-size: clamp(30px, 4.6vw, 52px); line-height: 1.1; letter-spacing: -.03em; font-weight: 800; }
+  .title em { font-style: normal; color: var(--brand); }
+  .sub { font-size: clamp(17px, 1.9vw, 20px); line-height: 1.55; color: var(--ink-2); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 26px; border-radius: 999px; font-family: inherit; font-weight: 600; font-size: 16px; line-height: 1.2; text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: background .25s, transform .25s var(--ease), box-shadow .25s; white-space: nowrap; }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+  .btn-primary { background: var(--brand); color: #fff; }
+  .btn-primary:hover { background: var(--brand-ink); transform: translateY(-1px); box-shadow: 0 8px 20px rgba(163,25,28,.25); }
+  .btn-ghost { background: transparent; color: var(--brand); border-color: rgba(163,25,28,.35); }
+  .btn-ghost:hover { background: var(--brand-soft); }
+  .btn-gold { background: var(--gold); color: #1b1206; }
+  .btn-gold:hover { background: var(--gold-light); }
+  .btn-lg { padding: 18px 34px; font-size: 18px; }
+  .btn-sm { padding: 8px 15px; font-size: 14px; }
+
+  /* Nav */
+  .nav { position: sticky; top: 0; z-index: 50; background: rgba(251,250,247,.82); backdrop-filter: saturate(1.8) blur(18px); -webkit-backdrop-filter: saturate(1.8) blur(18px); border-bottom: 1px solid rgba(0,0,0,.06); }
+  .nav::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, var(--brand) 0 82%, var(--gold) 82%); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; font-weight: 700; font-size: 16px; }
+  .brand img { width: 26px; height: 26px; }
+  .nav-links { display: flex; gap: 28px; font-size: 14px; }
+  .nav-links a { text-decoration: none; color: var(--ink-2); }
+  .nav-links a:hover, .nav-links a.active { color: var(--ink); }
+  .nav-links a.active { font-weight: 600; }
+
+  /* Hero */
+  .hero { padding: 80px 0 96px; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; color: var(--ok); background: var(--ok-soft); padding: 6px 14px; border-radius: 999px; margin-bottom: 22px; }
+  .pill i { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+  h1 { font-size: clamp(36px, 5.6vw, 64px); line-height: 1.06; letter-spacing: -.035em; font-weight: 800; margin-bottom: 22px; }
+  h1 em { font-style: normal; color: var(--brand); display: block; font-size: .62em; letter-spacing: -.01em; margin-top: 10px; }
+  .hero .sub { margin-bottom: 32px; max-width: 580px; }
+  .dl-meta { margin-top: 14px; font-size: 14px; color: var(--ink-3); }
+  .dl-meta b { color: var(--ink-2); font-weight: 600; }
+
+
+  .hero .sub { margin-left: auto; margin-right: auto; }
+  .hero-stage { position: relative; margin-top: 64px; perspective: 1400px; }
+  .hero-stage::before { content: ""; position: absolute; left: 50%; top: 8%; width: 90%; height: 85%; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(217,165,33,.25), rgba(163,25,28,.10) 60%, transparent); filter: blur(40px); }
+  .device { position: relative; max-width: 1000px; margin: 0 auto; background: #fff; border-radius: 16px; overflow: hidden; border: 1px solid rgba(0,0,0,.08); box-shadow: 0 50px 100px -30px rgba(20,30,60,.35), 0 0 0 8px rgba(255,255,255,.6); transform-origin: 50% 0; will-change: transform; }
+  .device-bar { display: flex; align-items: center; gap: 7px; padding: 11px 16px; background: #f4f2ee; border-bottom: 1px solid var(--line); font-size: 12.5px; color: var(--ink-3); }
+  .device-bar b { width: 11px; height: 11px; border-radius: 50%; }
+  .device-bar b:nth-child(1) { background: #e0675f; } .device-bar b:nth-child(2) { background: #e9b949; } .device-bar b:nth-child(3) { background: #6dbb6a; }
+  .device-bar span { margin-left: 10px; }
+  .device img, .panel-shot img { width: 100%; height: auto; cursor: zoom-in; }
+  .shot-cap { position: relative; text-align: center; margin-top: 18px; font-size: 13.5px; color: var(--ink-3); }
+
+  /* Tabs xem phần mềm */
+  .tabs { display: flex; justify-content: center; gap: 8px; margin-bottom: 36px; flex-wrap: wrap; }
+  .tab { font-family: inherit; font-size: 15px; font-weight: 600; padding: 11px 20px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink-2); cursor: pointer; transition: all .2s; }
+  .tab:hover { border-color: var(--ink-3); color: var(--ink); }
+  .tab.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .panel { display: grid; grid-template-columns: 1.55fr 1fr; gap: 44px; align-items: center; animation: fadeIn .5s var(--ease); }
+  .panel[hidden] { display: none; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .panel-shot { border-radius: 14px; overflow: hidden; border: 1px solid rgba(0,0,0,.08); box-shadow: 0 30px 60px -25px rgba(20,30,60,.3); background: #fff; }
+  .panel-text h3 { font-size: 26px; letter-spacing: -.02em; margin-bottom: 18px; }
+  .panel-text ol { list-style: none; counter-reset: c; display: grid; gap: 16px; }
+  .panel-text li { counter-increment: c; position: relative; padding-left: 40px; font-size: 16px; color: var(--ink-2); line-height: 1.55; }
+  .panel-text li::before { content: counter(c); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--brand-soft); color: var(--brand); font-weight: 700; font-size: 13.5px; display: grid; place-items: center; }
+  .panel-text li b { color: var(--ink); }
+  .panel-text code { font-size: 13.5px; background: var(--surface-2); padding: 1px 6px; border-radius: 6px; word-break: break-all; }
+  .panel-text .tip { margin-top: 20px; font-size: 14.5px; font-weight: 600; color: var(--warm); background: var(--warm-soft); padding: 10px 14px; border-radius: 12px; }
+
+  .lightbox { position: fixed; inset: 0; background: rgba(12,10,9,.94); z-index: 200; display: none; align-items: center; justify-content: center; padding: 56px 24px; }
+  .lightbox.active { display: flex; }
+  .lightbox img { max-width: 100%; max-height: 100%; border-radius: 10px; }
+  .lb-close { position: absolute; top: 14px; right: 14px; width: 46px; height: 46px; border-radius: 50%; border: 0; background: rgba(255,255,255,.14); color: #fff; font-size: 26px; cursor: pointer; }
+
+  .whatsnew { padding: 0 0 96px; }
+  .wn-card { max-width: 1000px; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--gold); border-radius: 22px; padding: 34px 36px; box-shadow: 0 30px 60px -35px rgba(30,20,10,.25); }
+  .wn-head { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
+  .wn-head h2 { font-size: clamp(22px, 2.6vw, 28px); letter-spacing: -.02em; }
+  .wn-badge { font-size: 12px; font-weight: 800; letter-spacing: .08em; padding: 4px 10px; border-radius: 999px; background: var(--brand); color: #fff; }
+  .wn-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .wn-item b { display: block; font-size: 16.5px; margin-bottom: 6px; letter-spacing: -.01em; }
+  .wn-item p { font-size: 15px; color: var(--ink-2); line-height: 1.55; }
+  .wn-note { margin-top: 24px; padding-top: 18px; border-top: 1px dashed var(--line); font-size: 14.5px; color: var(--warm); font-weight: 600; }
+
+  .section { padding: 112px 0; }
+  .section.white { background: #fff; }
+  .section.dark { background: #15110f; color: #f5efe6; }
+  .head { margin-bottom: 56px; }
+  .head .sub { margin-top: 16px; }
+
+  /* Problem */
+  .problem { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .p-card { padding: 30px; border-radius: 20px; background: var(--surface-2); }
+  .p-card b { display: block; font-size: 19px; letter-spacing: -.01em; margin-bottom: 8px; }
+  .p-card p { color: var(--ink-2); font-size: 16px; }
+
+  /* Features */
+  .features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .feature { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 34px; }
+  .icon { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: var(--brand-soft); color: var(--brand); margin-bottom: 20px; }
+  .icon svg { width: 24px; height: 24px; }
+  .feature h3 { font-size: 22px; letter-spacing: -.015em; margin-bottom: 10px; }
+  .feature p { color: var(--ink-2); font-size: 16px; }
+  .feature ul { list-style: none; margin-top: 14px; display: grid; gap: 8px; }
+  .feature li { position: relative; padding-left: 24px; font-size: 15.5px; color: var(--ink-2); }
+  .feature li::before { content: "✓"; position: absolute; left: 0; color: var(--ok); font-weight: 700; }
+
+  /* Steps */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; counter-reset: s; }
+  .step::before { counter-increment: s; content: "0" counter(s); display: block; font-size: 15px; font-weight: 700; color: var(--gold); letter-spacing: .05em; margin-bottom: 14px; padding-top: 18px; border-top: 2px solid var(--brand); }
+  .step h3 { font-size: 22px; letter-spacing: -.015em; margin-bottom: 8px; }
+  .step p { color: var(--ink-2); font-size: 16px; }
+  .step b { color: var(--ink); }
+
+  .notice { margin-top: 56px; display: flex; gap: 14px; padding: 22px 24px; border-radius: 18px; background: var(--warm-soft); color: #5c3d00; font-size: 15.5px; }
+  .notice svg { width: 22px; height: 22px; flex: none; margin-top: 2px; color: var(--warm); }
+  .notice b { color: #3f2a00; }
+  .notice p + p { margin-top: 8px; }
+
+  /* FAQ */
+  .faq { max-width: 820px; margin: 0 auto; }
+  details { border-bottom: 1px solid var(--line); }
+  details:first-child { border-top: 1px solid var(--line); }
+  summary { cursor: pointer; list-style: none; padding: 24px 0; font-weight: 600; font-size: 18px; display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-size: 26px; font-weight: 400; line-height: 1; color: var(--brand); transition: transform .3s var(--ease); flex: none; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p code { font-size: 14px; background: var(--surface-2); padding: 1px 6px; border-radius: 6px; word-break: break-all; }
+  details p { padding: 0 0 24px; color: var(--ink-2); font-size: 16.5px; }
+
+  /* Cross-sell */
+  .cross { background: radial-gradient(800px 400px at 50% 0%, #4a1414, #15110f 70%); color: #f5efe6; }
+  .cross .eyebrow { font-size: 14px; font-weight: 700; color: var(--gold-light); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 16px; }
+  .cross .title { color: #fff; }
+  .cross .title em { color: var(--gold-light); }
+  .cross .sub { color: rgba(245,239,230,.75); margin: 20px auto 34px; max-width: 640px; }
+  .cross ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 36px; }
+  .cross li { font-size: 14.5px; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); }
+
+  .final { text-align: center; }
+  .final .sub { margin: 14px auto 30px; }
+
+  footer { background: #15110f; color: rgba(245,239,230,.7); padding: 30px 0; font-size: 14px; border-top: 3px solid var(--gold); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer b { color: var(--gold-light); font-weight: 600; }
+  footer a { color: var(--gold-light); }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+  @media (max-width: 960px) {
+    .nav-links { display: none; }
+    .problem { grid-template-columns: 1fr; }
+    .wn-grid { grid-template-columns: 1fr; gap: 18px; }
+    .panel { grid-template-columns: 1fr; gap: 28px; }
+    .device { transform: none !important; }
+  }
+  @media (max-width: 680px) {
+    body { font-size: 16px; }
+    .wrap { padding: 0 16px; }
+    .hero { padding: 48px 0 72px; }
+    .section { padding: 80px 0; }
+    .head { margin-bottom: 40px; }
+    .features, .steps { grid-template-columns: 1fr; }
+    .steps { gap: 28px; }
+    .feature, .p-card { padding: 26px 22px; }
+    .btn-lg { width: 100%; }
+    .hero-stage { margin-top: 44px; }
+    .whatsnew { padding-bottom: 72px; }
+    .wn-card { padding: 26px 20px; }
+    .device { border-radius: 10px; }
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 24px; }
+    .tab { font-size: 13px; padding: 10px 4px; white-space: nowrap; }
+    .panel-text h3 { font-size: 22px; }
+    summary { font-size: 16.5px; padding: 20px 0; }
+  }
+  @media (max-width: 420px) { .brand span { display: none; } }
+  /* Riêng trang TaxConnect */
+  .pill.soon { color: var(--warm); background: var(--warm-soft); }
+  .pill.soon i { background: var(--gold); animation: blink 1.6s infinite; }
+  @keyframes blink { 50% { opacity: .25; } }
+  .btn-soon { background: var(--surface-2); color: var(--ink-3); border-color: var(--line); cursor: not-allowed; }
+  .btn-soon:hover { transform: none; box-shadow: none; }
+  .hero-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .soon-tag { font-size: 11px; font-weight: 800; letter-spacing: .06em; padding: 3px 8px; border-radius: 999px; background: var(--warm-soft); color: var(--warm); }
+  .wn-badge.soon { background: var(--gold); color: #1b1206; }
+
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .g-card { background: #fff; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; cursor: zoom-in; transition: transform .3s var(--ease), box-shadow .3s; display: flex; flex-direction: column; }
+  .g-card:hover { transform: translateY(-3px); box-shadow: 0 24px 50px -28px rgba(30,20,10,.35); }
+  .g-card img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: var(--surface-2); }
+  .g-card div { padding: 18px 20px 22px; border-top: 1px solid var(--line); }
+  .g-card b { display: block; font-size: 17px; letter-spacing: -.01em; margin-bottom: 4px; }
+  .g-card p { font-size: 15px; color: var(--ink-2); line-height: 1.5; }
+
+  .alert-mat { margin-top: 40px; display: flex; gap: 14px; align-items: flex-start; padding: 22px 24px; border-radius: 18px; background: var(--brand-soft); border: 1px solid rgba(163,25,28,.2); color: var(--brand-ink); font-size: 16px; }
+  .alert-mat svg { width: 24px; height: 24px; flex: none; color: var(--brand); margin-top: 1px; }
+  .alert-mat b { color: var(--brand); }
+
+  .req { margin-top: 22px; display: grid; gap: 10px; }
+  .req div { font-size: 15px; color: var(--ink-2); background: var(--surface-2); border-radius: 12px; padding: 10px 14px; }
+  .req code { font-size: 13.5px; background: #fff; padding: 1px 6px; border-radius: 6px; }
+
+  .cross .links { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-line { background: transparent; color: #f5efe6; border-color: rgba(255,255,255,.3); }
+  .btn-line:hover { background: rgba(255,255,255,.08); }
+
+  @media (max-width: 960px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 680px) {
+    .gallery { grid-template-columns: 1fr; gap: 18px; }
+    .hero-cta .btn { width: 100%; }
+    .alert-mat { padding: 18px; font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a href="../" class="brand"><img src="../logo.ico" alt=""><span>kiemtrathue.vn</span></a>
+    <div class="nav-links">
+      <a href="../#tinh-nang">Phần mềm Quản lý Thuế</a>
+      <a href="../diet-virus-excel/">Diệt virus Excel</a>
+      <a href="./" class="active">TaxConnect</a>
+      <a href="#hoi-dap">Hỏi đáp</a>
+    </div>
+    <a href="https://zalo.me/0845053702" target="_blank" rel="noopener" class="btn btn-primary btn-sm zl" data-vt="menu">Nhận tin khi ra mắt</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap center">
+    <div class="pill soon reveal"><i></i>Sắp triển khai · Đang thử nghiệm tại một số cơ quan thuế</div>
+    <h1 class="reveal">TaxConnect<em>Nhắn tin, gửi file trong mạng nội bộ ngành Thuế</em></h1>
+    <p class="sub reveal">Máy cơ quan không vào được Internet, nên muốn gửi một tin nhắn, một file cho phòng bên cạnh cũng phải gọi điện, chép USB. TaxConnect giúp anh chị nhắn tin, gửi file với đồng nghiệp ngay trong mạng nội bộ, không cần Internet, không cần máy chủ.</p>
+    <div class="reveal">
+      <div class="hero-cta">
+        <span class="btn btn-soon btn-lg" aria-disabled="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Sắp ra mắt
+        </span>
+        <a href="https://zalo.me/0845053702" target="_blank" rel="noopener" class="btn btn-ghost btn-lg zl" data-vt="dau_trang">Nhận thông báo qua Zalo</a>
+      </div>
+      <p class="dl-meta"><b>Phiên bản 0.4 (thử nghiệm)</b> · Windows 7/10/11 · 1 file .exe, không cần cài đặt · Miễn phí</p>
+    </div>
+  </div>
+  <div class="wrap hero-stage">
+    <div class="device" id="hero-device">
+      <div class="device-bar"><b></b><b></b><b></b><span>TaxConnect — Tin nhắn</span></div>
+      <img src="img/man-hinh.webp" alt="Màn hình TaxConnect: danh sách trò chuyện, nhóm Đội Kiểm tra số 1 đang bình chọn lịch họp" width="1513" height="990" onclick="openShot('img/gioi-thieu.webp')">
+    </div>
+    <p class="shot-cap">Giao diện phiên bản thử nghiệm 0.4 · Chạm vào ảnh để phóng to</p>
+  </div>
+</header>
+
+<!-- TRẠNG THÁI THỬ NGHIỆM -->
+<section class="whatsnew" id="trang-thai">
+  <div class="wrap">
+    <div class="wn-card reveal">
+      <div class="wn-head">
+        <span class="wn-badge soon">SẮP TRIỂN KHAI</span>
+        <h2>Đang thử nghiệm trước khi phát hành rộng rãi</h2>
+      </div>
+      <div class="wn-grid">
+        <div class="wn-item">
+          <b>🧪 Chạy thử tại cơ quan thuế</b>
+          <p>TaxConnect đang được dùng thử tại một số cơ quan thuế, trên mạng nội bộ và máy tính thực tế.</p>
+        </div>
+        <div class="wn-item">
+          <b>🛠 Hoàn thiện theo góp ý</b>
+          <p>Mỗi góp ý của anh chị em dùng thử được ghi nhận để sửa lỗi và bổ sung tính năng trước khi phát hành.</p>
+        </div>
+        <div class="wn-item">
+          <b>📥 Chưa có link tải công khai</b>
+          <p>Khi phát hành, link tải sẽ được cập nhật ngay trên trang này. Anh chị nhắn Zalo để được báo sớm.</p>
+        </div>
+      </div>
+      <p class="wn-note">Đơn vị anh chị muốn tham gia thử nghiệm? Nhắn Zalo <a href="https://zalo.me/0845053702" target="_blank" rel="noopener" class="zl" data-vt="thu_nghiem">0845 053 702</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VẤN ĐỀ -->
+<section class="section white">
+  <div class="wrap">
+    <div class="head center narrow">
+      <h2 class="title reveal">Ngồi cạnh nhau,<br><em>mà gửi một file cũng vất vả.</em></h2>
+    </div>
+    <div class="problem">
+      <div class="p-card reveal"><b>Máy nội bộ không có Internet</b><p>Zalo, email bên ngoài không dùng được trên máy nối mạng nội bộ. Muốn trao đổi nhanh lại phải cầm điện thoại.</p></div>
+      <div class="p-card reveal"><b>Chuyền file bằng USB</b><p>Chép qua USB, qua thư mục chia sẻ, vừa mất thời gian vừa dễ mang theo virus từ máy này sang máy khác.</p></div>
+      <div class="p-card reveal"><b>Giao việc không biết ai đã nắm</b><p>Thông báo xong vẫn phải gọi điện hỏi từng người đã đọc chưa, đã nắm chưa.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TÍNH NĂNG -->
+<section class="section" id="tinh-nang">
+  <div class="wrap">
+    <div class="head center narrow">
+      <h2 class="title reveal">Không Internet. Không máy chủ.<br><em>Vẫn nhắn tin tức thì.</em></h2>
+      <p class="sub reveal">Các máy trong cùng mạng nội bộ tự tìm thấy nhau và kết nối trực tiếp với nhau.</p>
+    </div>
+    <div class="features">
+      <div class="feature reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <h3>Nhắn tin trong mạng nội bộ</h3>
+        <p>Mở lên là thấy đồng nghiệp cùng mạng, không cần kết bạn, không cần số điện thoại.</p>
+        <ul><li>Máy khác dải mạng: thêm bằng tên máy tính</li><li>Người nhận tắt máy: tin chờ gửi, mở máy là nhận</li><li>Ctrl + Alt + T để mở nhanh từ bất kỳ đâu</li></ul>
+      </div>
+      <div class="feature reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><line x1="12" y1="11" x2="12" y2="17"/><polyline points="9 14 12 17 15 14"/></svg></div>
+        <h3>Gửi file, cả thư mục</h3>
+        <p>Kéo thả là gửi, không cần USB.</p>
+        <ul><li>File đến 50 MB, thư mục tự nén khi gửi</li><li>Quét virus trước khi nhận</li><li>Chặn sẵn các loại file chạy được như .exe</li></ul>
+      </div>
+      <div class="feature reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <h3>Nhóm, phòng, toàn cơ quan</h3>
+        <p>Danh bạ sắp theo phòng, đội. Tạo nhóm cả phòng chỉ với 1 lần bấm.</p>
+        <ul><li>Tin cần xác nhận: thấy rõ ai đã nắm, ai chưa</li><li>Ghim tin, xem ai đã đọc, bình chọn lịch họp</li><li>Kênh Toàn cơ quan giới hạn số tin để tránh làm phiền</li></ul>
+      </div>
+      <div class="feature reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <h3>Dữ liệu nằm trên máy anh chị</h3>
+        <p>Không có máy chủ trung gian, tin nhắn đi thẳng từ máy này sang máy kia.</p>
+        <ul><li>Mã hóa đầu-cuối khi truyền</li><li>Lịch sử lưu mã hóa trên chính máy của anh chị</li><li>Tin tự xóa sau 10 phút, 1 giờ hoặc 1 ngày</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- XEM TÍNH NĂNG -->
+<section class="section white" id="xem-tinh-nang">
+  <div class="wrap">
+    <div class="head center narrow">
+      <h2 class="title reveal">Xem tận mắt<br><em>từng tính năng.</em></h2>
+      <p class="sub reveal">Chạm vào từng ảnh để xem rõ.</p>
+    </div>
+    <div class="gallery">
+      <figure class="g-card reveal" data-img="img/giao-viec.webp"><img src="img/giao-viec-nho.webp" alt="Giao việc, biết ngay ai đã nắm" loading="lazy" width="800" height="1000"><div><b>Giao việc, biết ngay ai đã nắm</b><p>Gửi tin cần xác nhận, đồng nghiệp bấm “Đã nắm”, anh chị thấy rõ ai đã, ai chưa.</p></div></figure>
+      <figure class="g-card reveal" data-img="img/ai-da-xem.webp"><img src="img/ai-da-xem-nho.webp" alt="Ai đã xem, tin nào cần nhớ" loading="lazy" width="800" height="1000"><div><b>Ai đã xem? Tin nào cần nhớ?</b><p>Ghim tin quan trọng lên đầu nhóm, xem danh sách người đã đọc.</p></div></figure>
+      <figure class="g-card reveal" data-img="img/binh-chon.webp"><img src="img/binh-chon-nho.webp" alt="Bình chọn lịch họp" loading="lazy" width="800" height="1000"><div><b>Chốt lịch họp trong 5 phút</b><p>Tạo bình chọn ngay trong nhóm, không phải hỏi từng người.</p></div></figure>
+      <figure class="g-card reveal" data-img="img/gui-file.webp"><img src="img/gui-file-nho.webp" alt="Kéo thả gửi file và thư mục" loading="lazy" width="800" height="1000"><div><b>Kéo thả file, cả thư mục</b><p>Gửi nhanh trong mạng nội bộ, quét virus trước khi nhận.</p></div></figure>
+      <figure class="g-card reveal" data-img="img/sticker.webp"><img src="img/sticker-nho.webp" alt="Trả lời bằng sticker" loading="lazy" width="800" height="1000"><div><b>Trả lời bằng 1 chạm</b><p>Bộ sticker “OK nhé”, “Đã nhận”, “Xong rồi!”… để trả lời nhanh.</p></div></figure>
+      <figure class="g-card reveal" data-img="img/danh-ba.webp"><img src="img/danh-ba-nho.webp" alt="Danh bạ theo phòng, đội" loading="lazy" width="800" height="1000"><div><b>Đúng người, đúng phòng</b><p>Danh bạ theo phòng, đội. Bấm Ctrl + Alt + T là TaxConnect bật lên ngay.</p></div></figure>
+      <figure class="g-card reveal" data-img="img/ghi-chu.webp"><img src="img/ghi-chu-nho.webp" alt="Ghi chú riêng và xuất lịch sử" loading="lazy" width="800" height="1000"><div><b>Ghi chú riêng, lưu trữ khi cần</b><p>Ghi chú chỉ lưu trên máy anh chị. Xuất lịch sử trò chuyện ra file HTML để in, lưu.</p></div></figure>
+      <figure class="g-card reveal" data-img="img/gioi-thieu.webp"><img src="img/gioi-thieu-nho.webp" alt="Giới thiệu TaxConnect" loading="lazy" width="800" height="1000"><div><b>Tổng quan TaxConnect</b><p>Không cần Internet, không cần máy chủ, 1 file .exe không cài đặt.</p></div></figure>
+      <figure class="g-card reveal" data-img="img/bat-dau.webp"><img src="img/bat-dau-nho.webp" alt="Bắt đầu trong 30 giây" loading="lazy" width="800" height="1000"><div><b>Bắt đầu trong 30 giây</b><p>Chép file, bấm đúp, nhập họ tên là nhắn tin được ngay.</p></div></figure>
+    </div>
+  </div>
+</section>
+
+<!-- CÁCH DÙNG -->
+<section class="section" id="cach-dung">
+  <div class="wrap">
+    <div class="head center narrow">
+      <h2 class="title reveal">Bắt đầu trong <em>30 giây</em>.</h2>
+      <p class="sub reveal">Không cần key kích hoạt, không giới hạn số người dùng.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><h3>Chép file vào máy</h3><p><b>TaxConnect.exe</b> cho Windows 10/11, <b>TaxConnect_Win7.exe</b> cho Windows 7 (máy cần có Chrome). Không cần cài đặt, không cần quyền quản trị.</p></div>
+      <div class="step reveal"><h3>Bấm đúp, nhập họ tên</h3><p>Nhập <b>họ tên</b> và <b>phòng/đội</b> để đồng nghiệp nhận ra anh chị.</p></div>
+      <div class="step reveal"><h3>Nhắn tin ngay</h3><p>Đồng nghiệp cùng mạng hiện ra trong danh bạ. Máy Windows 7, 10, 11 nhắn được cho nhau.</p></div>
+    </div>
+    <div class="alert-mat reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <div><b>Không gửi tài liệu MẬT qua ứng dụng.</b> TaxConnect dùng để trao đổi công việc thông thường. Anh chị tuân thủ quy định về bảo vệ bí mật nhà nước khi gửi tài liệu.</div>
+    </div>
+  </div>
+</section>
+
+<!-- HỎI ĐÁP -->
+<section class="section white" id="hoi-dap">
+  <div class="wrap">
+    <div class="head center narrow">
+      <h2 class="title reveal">Câu hỏi thường gặp.</h2>
+    </div>
+    <div class="faq">
+      <details class="reveal"><summary>Khi nào có link tải?</summary>
+        <p>TaxConnect đang thử nghiệm tại một số cơ quan thuế. Khi hoàn thiện, link tải sẽ được cập nhật ngay trên trang này. Anh chị nhắn Zalo 0845 053 702 để được báo khi phát hành.</p></details>
+      <details class="reveal"><summary>Có cần Internet hay máy chủ không?</summary>
+        <p>Không. Các máy trong cùng mạng nội bộ tự tìm thấy nhau và kết nối trực tiếp. Máy ở dải mạng khác có thể thêm bằng tên máy tính.</p></details>
+      <details class="reveal"><summary>Người nhận đang tắt máy thì sao?</summary>
+        <p>Tin nhắn được giữ ở trạng thái “Đang chờ gửi” và tự gửi khi máy người nhận bật lên, cùng lúc máy anh chị đang mở TaxConnect.</p></details>
+      <details class="reveal"><summary>Tin nhắn và file lưu ở đâu?</summary>
+        <p>Lưu ngay trên máy của anh chị, trong thư mục <code>%LOCALAPPDATA%\TaxConnect</code>, dưới dạng đã mã hóa. Không có máy chủ nào giữ dữ liệu của anh chị.</p></details>
+      <details class="reveal"><summary>Gửi file có an toàn không?</summary>
+        <p>File được quét virus trước khi nhận, các loại file chạy được như .exe bị chặn sẵn. Dù vậy anh chị vẫn nên chỉ mở file từ người gửi mình biết, và không gửi tài liệu MẬT qua ứng dụng.</p></details>
+      <details class="reveal"><summary>Máy không thấy đồng nghiệp trong danh bạ?</summary>
+        <p>Một số cơ quan đặt tường lửa chặn kết nối giữa các máy. Khi đó bộ phận CNTT cần cho phép TaxConnect (cổng UDP 47800 và TCP 47801) trong mạng nội bộ. Phần mềm diệt virus của đơn vị cũng có thể cần thêm TaxConnect vào danh sách cho phép.</p></details>
+      <details class="reveal"><summary>Chạy được trên máy nào?</summary>
+        <p>Windows 10, 11 dùng bản TaxConnect.exe; Windows 7 dùng bản TaxConnect_Win7.exe (máy cần có Chrome). Các máy dùng Windows khác nhau vẫn nhắn được cho nhau.</p></details>
+      <details class="reveal"><summary>Phần mềm có mất phí không?</summary>
+        <p>Hoàn toàn miễn phí, không cần key kích hoạt. TaxConnect là dự án vì cộng đồng của kiemtrathue.vn.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- GIỚI THIỆU SẢN PHẨM KHÁC -->
+<section class="section cross">
+  <div class="wrap narrow center">
+    <p class="eyebrow reveal">Cũng từ kiemtrathue.vn</p>
+    <h2 class="title reveal">Anh chị là Công chức Thuế?<br><em>Còn một phần mềm dành riêng cho anh chị.</em></h2>
+    <p class="sub reveal">Phần mềm tự động hóa nghiệp vụ quản lý Thuế: tải dữ liệu, phân tích rủi ro và lập hồ sơ kiểm tra tự động ngay trong Excel. Để anh chị dành thời gian cho những việc quan trọng hơn.</p>
+    <ul class="reveal">
+      <li>Phân tích 5 năm theo sắc thuế</li>
+      <li>28 tiêu chí rủi ro</li>
+      <li>Báo cáo 360° NNT</li>
+      <li>Cưỡng chế nợ thuế</li>
+    </ul>
+    <div class="links reveal">
+      <a href="../" class="btn btn-gold" id="to-main">Tìm hiểu phần mềm Quản lý Thuế →</a>
+      <a href="../diet-virus-excel/" class="btn btn-line" id="to-dve">Diệt virus Excel miễn phí</a>
+    </div>
+  </div>
+</section>
+
+<!-- CUỐI TRANG -->
+<section class="section final">
+  <div class="wrap narrow">
+    <h2 class="title reveal">TaxConnect<br><em>sắp ra mắt.</em></h2>
+    <p class="sub reveal">Miễn phí. Không cần Internet. Không cần cài đặt.</p>
+    <a href="https://zalo.me/0845053702" target="_blank" rel="noopener" class="btn btn-primary btn-lg zl reveal" data-vt="cuoi_trang">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      Nhận thông báo khi ra mắt
+    </a>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox" onclick="if(event.target===this) closeShot()">
+  <button class="lb-close" onclick="closeShot()" aria-label="Đóng">&times;</button>
+  <img id="lightbox-img" src="" alt="Ảnh phóng to">
+</div>
+
+<footer>
+  <div class="wrap">
+    <span><b>Nghiên cứu và phát triển bởi kiemtrathue.vn - Dự án vì cộng đồng</b></span>
+    <span>Hỗ trợ kỹ thuật (Zalo): <a href="https://zalo.me/0845053702" target="_blank" rel="noopener" class="zl" data-vt="chan_trang">0845 053 702</a></span>
+  </div>
+</footer>
+
+<script>
+function track(name, params) { try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {} }
+document.querySelectorAll('a.zl').forEach(a => a.addEventListener('click', () => track('nhan_tin_taxconnect_zalo', { vi_tri: a.dataset.vt || '' })));
+document.getElementById('to-main').addEventListener('click', () => track('tu_taxconnect_sang_trang_chu'));
+document.getElementById('to-dve').addEventListener('click', () => track('tu_taxconnect_sang_diet_virus'));
+
+// Phóng to ảnh
+function openShot(src) { document.getElementById('lightbox-img').src = src; document.getElementById('lightbox').classList.add('active'); document.body.style.overflow = 'hidden'; }
+function closeShot() { document.getElementById('lightbox').classList.remove('active'); document.body.style.overflow = ''; }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeShot(); });
+document.querySelectorAll('.g-card').forEach(c => c.addEventListener('click', () => {
+  openShot(c.dataset.img); track('xem_anh_taxconnect', { anh: c.querySelector('b').textContent });
+}));
+// Ảnh đầu trang nghiêng rồi dựng thẳng khi cuộn
+(function () {
+  const dev = document.getElementById('hero-device');
+  if (!dev || matchMedia('(prefers-reduced-motion: reduce)').matches || innerWidth < 960) return;
+  let tick = false;
+  function upd() { const r = dev.getBoundingClientRect(), vh = innerHeight; const p = Math.min(1, Math.max(0, (vh - r.top) / (vh * .9)));
+    dev.style.transform = `rotateX(${(12 * (1 - p)).toFixed(2)}deg) scale(${(.92 + .08 * p).toFixed(3)})`; tick = false; }
+  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+  upd();
+})();
+
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: .12 }) : null;
+document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+</script>
+</body>
+</html>
