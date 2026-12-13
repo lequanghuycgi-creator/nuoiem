@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TaxConnect – Nhắn tin, gửi file trong mạng nội bộ ngành Thuế (sắp ra mắt) | kiemtrathue.vn</title>
-<meta name="description" content="TaxConnect: phần mềm nhắn tin, gửi file trong mạng nội bộ ngành Thuế. Không cần Internet, không cần máy chủ, 1 file .exe không cài đặt, miễn phí. Dự án vì cộng đồng đang thử nghiệm, sắp triển khai.">
+<title>TaxConnect – Nhắn tin, gửi file trong mạng nội bộ ngành Thuế, miễn phí | kiemtrathue.vn</title>
+<meta name="description" content="TaxConnect: phần mềm nhắn tin, gửi file trong mạng nội bộ ngành Thuế. Không cần Internet, không cần máy chủ, 1 file .exe không cài đặt, miễn phí. Dự án vì cộng đồng của kiemtrathue.vn.">
 <meta name="keywords" content="TaxConnect, nhắn tin mạng nội bộ, chat LAN, gửi file mạng LAN, ngành Thuế, kiemtrathue">
 <link rel="canonical" href="https://kiemtrathue.vn/taxconnect/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="TaxConnect – Nhắn tin, gửi file trong mạng nội bộ ngành Thuế">
-<meta property="og:description" content="Mạng chặn Internet? Vẫn nhắn tin, gửi file tức thì. Dự án vì cộng đồng của kiemtrathue.vn, sắp triển khai.">
+<meta property="og:description" content="Mạng chặn Internet? Vẫn nhắn tin, gửi file tức thì. Miễn phí, dự án vì cộng đồng của kiemtrathue.vn.">
 <meta property="og:url" content="https://kiemtrathue.vn/taxconnect/">
 <meta property="og:image" content="https://kiemtrathue.vn/taxconnect/img/og.jpg">
 <meta property="og:locale" content="vi_VN">
@@ -121,7 +121,7 @@
   .wn-head h2 { font-size: clamp(22px, 2.6vw, 28px); letter-spacing: -.02em; }
   .wn-badge { font-size: 12px; font-weight: 800; letter-spacing: .08em; padding: 4px 10px; border-radius: 999px; background: var(--brand); color: #fff; }
   .wn-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-  .wn-item b { display: block; font-size: 16.5px; margin-bottom: 6px; letter-spacing: -.01em; }
+  .wn-item > b { display: block; font-size: 16.5px; margin-bottom: 6px; letter-spacing: -.01em; }
   .wn-item p { font-size: 15px; color: var(--ink-2); line-height: 1.55; }
   .wn-note { margin-top: 24px; padding-top: 18px; border-top: 1px dashed var(--line); font-size: 14.5px; color: var(--warm); font-weight: 600; }
 
@@ -155,7 +155,7 @@
   .step p { color: var(--ink-2); font-size: 16px; }
   .step b { color: var(--ink); }
 
-  .notice { margin-top: 56px; display: flex; gap: 14px; padding: 22px 24px; border-radius: 18px; background: var(--warm-soft); color: #5c3d00; font-size: 15.5px; }
+  .notice { margin-top: 20px; display: flex; gap: 14px; padding: 22px 24px; border-radius: 18px; background: var(--warm-soft); color: #5c3d00; font-size: 15.5px; }
   .notice svg { width: 22px; height: 22px; flex: none; margin-top: 2px; color: var(--warm); }
   .notice b { color: #3f2a00; }
   .notice p + p { margin-top: 8px; }
@@ -220,14 +220,7 @@
   }
   @media (max-width: 420px) { .brand span { display: none; } }
   /* Riêng trang TaxConnect */
-  .pill.soon { color: var(--warm); background: var(--warm-soft); }
-  .pill.soon i { background: var(--gold); animation: blink 1.6s infinite; }
-  @keyframes blink { 50% { opacity: .25; } }
-  .btn-soon { background: var(--surface-2); color: var(--ink-3); border-color: var(--line); cursor: not-allowed; }
-  .btn-soon:hover { transform: none; box-shadow: none; }
   .hero-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-  .soon-tag { font-size: 11px; font-weight: 800; letter-spacing: .06em; padding: 3px 8px; border-radius: 999px; background: var(--warm-soft); color: var(--warm); }
-  .wn-badge.soon { background: var(--gold); color: #1b1206; }
 
   .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
   .g-card { background: #fff; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; cursor: zoom-in; transition: transform .3s var(--ease), box-shadow .3s; display: flex; flex-direction: column; }
@@ -268,25 +261,25 @@
       <a href="./" class="active">TaxConnect</a>
       <a href="#hoi-dap">Hỏi đáp</a>
     </div>
-    <a href="https://zalo.me/0845053702" target="_blank" rel="noopener" class="btn btn-primary btn-sm zl" data-vt="menu">Nhận tin khi ra mắt</a>
+    <a href="https://drive.google.com/drive/folders/1BJJi0v_GTOZsvD9mAB_Q8TKrSNpZAniQ" target="_blank" rel="noopener" class="btn btn-primary btn-sm dl">Tải miễn phí</a>
   </div>
 </nav>
 
 <!-- HERO -->
 <header class="hero">
   <div class="wrap center">
-    <div class="pill soon reveal"><i></i>Sắp triển khai · Đang thử nghiệm tại một số cơ quan thuế</div>
+    <div class="pill reveal"><i></i>Chính thức phát hành · Miễn phí · Dự án vì cộng đồng</div>
     <h1 class="reveal">TaxConnect<em>Nhắn tin, gửi file trong mạng nội bộ ngành Thuế</em></h1>
     <p class="sub reveal">Máy cơ quan không vào được Internet, nên muốn gửi một tin nhắn, một file cho phòng bên cạnh cũng phải gọi điện, chép USB. TaxConnect giúp anh chị nhắn tin, gửi file với đồng nghiệp ngay trong mạng nội bộ, không cần Internet, không cần máy chủ.</p>
     <div class="reveal">
       <div class="hero-cta">
-        <span class="btn btn-soon btn-lg" aria-disabled="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          Sắp ra mắt
-        </span>
-        <a href="https://zalo.me/0845053702" target="_blank" rel="noopener" class="btn btn-ghost btn-lg zl" data-vt="dau_trang">Nhận thông báo qua Zalo</a>
+        <a href="https://drive.google.com/drive/folders/1BJJi0v_GTOZsvD9mAB_Q8TKrSNpZAniQ" target="_blank" rel="noopener" class="btn btn-primary btn-lg dl">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Tải miễn phí
+        </a>
+        <a href="#cach-dung" class="btn btn-ghost btn-lg">Xem cách dùng</a>
       </div>
-      <p class="dl-meta"><b>Phiên bản 0.4 (thử nghiệm)</b> · Windows 7/10/11 · 1 file .exe, không cần cài đặt · Miễn phí</p>
+      <p class="dl-meta"><b>Phiên bản 0.4.3</b> · Windows 7/10/11 · 1 file .exe, không cần cài đặt · Miễn phí</p>
     </div>
   </div>
   <div class="wrap hero-stage">
@@ -294,33 +287,33 @@
       <div class="device-bar"><b></b><b></b><b></b><span>TaxConnect — Tin nhắn</span></div>
       <img src="img/man-hinh.webp" alt="Màn hình TaxConnect: danh sách trò chuyện, nhóm Đội Kiểm tra số 1 đang bình chọn lịch họp" width="1513" height="990" onclick="openShot('img/gioi-thieu.webp')">
     </div>
-    <p class="shot-cap">Giao diện phiên bản thử nghiệm 0.4 · Chạm vào ảnh để phóng to</p>
+    <p class="shot-cap">Ảnh chụp từ phần mềm · Chạm vào ảnh để phóng to</p>
   </div>
 </header>
 
 <!-- TRẠNG THÁI THỬ NGHIỆM -->
-<section class="whatsnew" id="trang-thai">
+<section class="whatsnew" id="tai-ve">
   <div class="wrap">
     <div class="wn-card reveal">
       <div class="wn-head">
-        <span class="wn-badge soon">SẮP TRIỂN KHAI</span>
-        <h2>Đang thử nghiệm trước khi phát hành rộng rãi</h2>
+        <span class="wn-badge">MỚI</span>
+        <h2>Chính thức phát hành phiên bản 0.4.3</h2>
       </div>
       <div class="wn-grid">
         <div class="wn-item">
-          <b>🧪 Chạy thử tại cơ quan thuế</b>
-          <p>TaxConnect đang được dùng thử tại một số cơ quan thuế, trên mạng nội bộ và máy tính thực tế.</p>
+          <b>💻 Windows 10, 11</b>
+          <p>Tải file <b>TaxConnect.exe</b> trong thư mục tải về, chép vào máy rồi bấm đúp để chạy.</p>
         </div>
         <div class="wn-item">
-          <b>🛠 Hoàn thiện theo góp ý</b>
-          <p>Mỗi góp ý của anh chị em dùng thử được ghi nhận để sửa lỗi và bổ sung tính năng trước khi phát hành.</p>
+          <b>🖥 Windows 7</b>
+          <p>Tải file <b>TaxConnect_Win7.exe</b> (máy cần có Chrome). Máy Win 7 và Win 10/11 vẫn nhắn được cho nhau.</p>
         </div>
         <div class="wn-item">
-          <b>📥 Chưa có link tải công khai</b>
-          <p>Khi phát hành, link tải sẽ được cập nhật ngay trên trang này. Anh chị nhắn Zalo để được báo sớm.</p>
+          <b>👥 Dùng cho cả phòng</b>
+          <p>Chép file cho các máy cùng mạng nội bộ. Mở lên là thấy nhau, không cần tạo tài khoản.</p>
         </div>
       </div>
-      <p class="wn-note">Đơn vị anh chị muốn tham gia thử nghiệm? Nhắn Zalo <a href="https://zalo.me/0845053702" target="_blank" rel="noopener" class="zl" data-vt="thu_nghiem">0845 053 702</a>.</p>
+      <p class="wn-note">Góp ý, báo lỗi để phần mềm hoàn thiện hơn: nhắn Zalo <a href="https://zalo.me/0845053702" target="_blank" rel="noopener" class="zl" data-vt="gop_y">0845 053 702</a>.</p>
     </div>
   </div>
 </section>
@@ -404,13 +397,20 @@
       <p class="sub reveal">Không cần key kích hoạt, không giới hạn số người dùng.</p>
     </div>
     <div class="steps">
-      <div class="step reveal"><h3>Chép file vào máy</h3><p><b>TaxConnect.exe</b> cho Windows 10/11, <b>TaxConnect_Win7.exe</b> cho Windows 7 (máy cần có Chrome). Không cần cài đặt, không cần quyền quản trị.</p></div>
+      <div class="step reveal"><h3>Tải và chép file vào máy</h3><p>Bấm <b>Tải miễn phí</b>. <b>TaxConnect.exe</b> cho Windows 10/11, <b>TaxConnect_Win7.exe</b> cho Windows 7 (máy cần có Chrome). Không cần cài đặt, không cần quyền quản trị.</p></div>
       <div class="step reveal"><h3>Bấm đúp, nhập họ tên</h3><p>Nhập <b>họ tên</b> và <b>phòng/đội</b> để đồng nghiệp nhận ra anh chị.</p></div>
       <div class="step reveal"><h3>Nhắn tin ngay</h3><p>Đồng nghiệp cùng mạng hiện ra trong danh bạ. Máy Windows 7, 10, 11 nhắn được cho nhau.</p></div>
     </div>
     <div class="alert-mat reveal">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
       <div><b>Không gửi tài liệu MẬT qua ứng dụng.</b> TaxConnect dùng để trao đổi công việc thông thường. Anh chị tuân thủ quy định về bảo vệ bí mật nhà nước khi gửi tài liệu.</div>
+    </div>
+    <div class="notice reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <div>
+        <p><b>Windows báo "Windows protected your PC"?</b> Bấm <b>More info</b> → <b>Run anyway</b>.</p>
+        <p><b>Không thấy đồng nghiệp trong danh bạ?</b> Tường lửa của đơn vị có thể đang chặn kết nối giữa các máy. Nhờ bộ phận CNTT cho phép TaxConnect (cổng UDP 47800, TCP 47801) trong mạng nội bộ.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -422,8 +422,10 @@
       <h2 class="title reveal">Câu hỏi thường gặp.</h2>
     </div>
     <div class="faq">
-      <details class="reveal"><summary>Khi nào có link tải?</summary>
-        <p>TaxConnect đang thử nghiệm tại một số cơ quan thuế. Khi hoàn thiện, link tải sẽ được cập nhật ngay trên trang này. Anh chị nhắn Zalo 0845 053 702 để được báo khi phát hành.</p></details>
+      <details class="reveal"><summary>Tải file nào cho máy của tôi?</summary>
+        <p>Máy Windows 10, 11 tải TaxConnect.exe. Máy Windows 7 tải TaxConnect_Win7.exe (máy cần có Chrome). Chỉ nên tải từ đường link trên trang này.</p></details>
+      <details class="reveal"><summary>Windows chặn không cho chạy file, phải làm sao?</summary>
+        <p>Đây là cảnh báo thường gặp với phần mềm mới chưa phổ biến. Nếu thấy "Windows protected your PC", bấm More info → Run anyway. Nếu phần mềm diệt virus của đơn vị chặn, nhờ bộ phận CNTT thêm TaxConnect vào danh sách cho phép.</p></details>
       <details class="reveal"><summary>Có cần Internet hay máy chủ không?</summary>
         <p>Không. Các máy trong cùng mạng nội bộ tự tìm thấy nhau và kết nối trực tiếp. Máy ở dải mạng khác có thể thêm bằng tên máy tính.</p></details>
       <details class="reveal"><summary>Người nhận đang tắt máy thì sao?</summary>
@@ -464,11 +466,11 @@
 <!-- CUỐI TRANG -->
 <section class="section final">
   <div class="wrap narrow">
-    <h2 class="title reveal">TaxConnect<br><em>sắp ra mắt.</em></h2>
+    <h2 class="title reveal">Sẵn sàng nhắn tin<br><em>trong mạng nội bộ?</em></h2>
     <p class="sub reveal">Miễn phí. Không cần Internet. Không cần cài đặt.</p>
-    <a href="https://zalo.me/0845053702" target="_blank" rel="noopener" class="btn btn-primary btn-lg zl reveal" data-vt="cuoi_trang">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-      Nhận thông báo khi ra mắt
+    <a href="https://drive.google.com/drive/folders/1BJJi0v_GTOZsvD9mAB_Q8TKrSNpZAniQ" target="_blank" rel="noopener" class="btn btn-primary btn-lg dl reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Tải TaxConnect
     </a>
   </div>
 </section>
@@ -487,6 +489,9 @@
 
 <script>
 function track(name, params) { try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {} }
+document.querySelectorAll('a.dl').forEach(a => a.addEventListener('click', () => {
+  track('tai_taxconnect', { vi_tri: a.closest('nav') ? 'menu' : a.closest('header') ? 'dau_trang' : 'cuoi_trang' });
+}));
 document.querySelectorAll('a.zl').forEach(a => a.addEventListener('click', () => track('nhan_tin_taxconnect_zalo', { vi_tri: a.dataset.vt || '' })));
 document.getElementById('to-main').addEventListener('click', () => track('tu_taxconnect_sang_trang_chu'));
 document.getElementById('to-dve').addEventListener('click', () => track('tu_taxconnect_sang_diet_virus'));
