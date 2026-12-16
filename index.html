@@ -358,6 +358,28 @@
   .modal-card { position: relative; width: 100%; max-width: 460px; max-height: 90vh; overflow: auto; box-shadow: 0 40px 80px -20px rgba(0,0,0,.35); }
   .modal-close { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--surface-2); color: var(--ink-2); font-size: 22px; cursor: pointer; }
   .modal-close:hover { background: var(--line); }
+  /* Hộp thoại miễn trừ trách nhiệm */
+  #disclaimer-modal .modal-card { max-width: 560px; }
+  .dc-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; padding-right: 40px; }
+  .dc-head span { flex: none; width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--warm-soft); color: var(--warm); }
+  .dc-head span svg { width: 22px; height: 22px; }
+  .dc-text { font-size: 15.5px; line-height: 1.65; color: var(--ink-2); background: var(--surface-2); border-left: 3px solid var(--gold); border-radius: 12px; padding: 16px 18px; margin-bottom: 18px; }
+  .dc-text p + p { margin-top: 10px; }
+  .dc-text b { color: var(--ink); }
+  .dc-check { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; font-size: 15px; font-weight: 600; color: var(--ink); padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 18px; transition: border-color .2s, background .2s; }
+  .dc-check:hover { border-color: var(--ink-3); }
+  .dc-check input { flex: none; width: 20px; height: 20px; margin-top: 2px; accent-color: var(--brand); cursor: pointer; }
+  .dc-check.on { border-color: var(--brand); background: var(--brand-soft); }
+  .dc-cancel { display: block; width: 100%; margin-top: 10px; padding: 10px; border: 0; background: none; font-family: inherit; font-size: 14.5px; color: var(--ink-3); cursor: pointer; }
+  .dc-cancel:hover { color: var(--ink); }
+  @media (max-width: 520px) {
+    #disclaimer-modal { padding: 12px; }
+    .dc-head { margin-bottom: 12px; gap: 10px; }
+    .dc-head span { width: 36px; height: 36px; }
+    .dc-head h3 { font-size: 19px; }
+    .dc-text { font-size: 14.5px; line-height: 1.55; padding: 12px 14px; margin-bottom: 14px; }
+    .dc-check { font-size: 14.5px; padding: 12px 14px; margin-bottom: 14px; }
+  }
 
   /* ---------- FAQ ---------- */
   .faq { max-width: 820px; margin: 56px auto 0; text-align: left; }
@@ -750,7 +772,7 @@
           <input type="email" id="email" placeholder="Ví dụ: canbothue@gmail.com" required oninput="checkFormReady()">
           <div class="hint">Key sẽ được gửi về email này.</div>
         </div>
-        <button id="btn-generate" class="btn-submit" onclick="generateQR()" disabled>Tạo mã QR thanh toán</button>
+        <button id="btn-generate" class="btn-submit" onclick="openDisclaimer()" disabled>Tạo mã QR thanh toán</button>
 
         <button type="button" class="alt-link" onclick="openOfflineModal()">Đã có Key VIP? <b>Chuyển sang Key Offline →</b></button>
 
@@ -788,6 +810,29 @@
       <button type="submit" id="offline-btn-submit" class="btn-submit ready">Tra cứu Key</button>
     </form>
     <div id="offline-result" style="display:none;"></div>
+  </div>
+</div>
+
+<!-- ============ MIỄN TRỪ TRÁCH NHIỆM ============ -->
+<div id="disclaimer-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="dc-title" onclick="if(event.target===this) closeDisclaimer()">
+  <div class="modal-card card">
+    <button class="modal-close" onclick="closeDisclaimer()" aria-label="Đóng">&times;</button>
+    <div class="dc-head">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+      <h3 id="dc-title">Lưu ý trước khi sử dụng</h3>
+    </div>
+    <div class="dc-text">
+      <p>Phần mềm được xây dựng nhằm mục đích hỗ trợ Cán bộ quản lý Thuế trong quá trình thực thi công vụ, nâng cao chất lượng công việc và gia tăng sự hài lòng của người nộp thuế.</p>
+      <p>Anh/Chị vui lòng cân nhắc kỹ khi sử dụng vì việc thao tác không đúng cách có thể gây ảnh hưởng, làm chậm hệ thống Hóa đơn điện tử (HĐĐT).</p>
+      <p><b>Tác giả không chịu trách nhiệm với các sự cố phát sinh do việc sử dụng phần mềm không đúng cách gây ra</b> (khóa tài khoản HĐĐT của người dùng, làm ảnh hưởng đến hệ thống HĐĐT...).</p>
+      <p>Tích vào ô xác nhận này là Anh/Chị đồng ý và chịu hoàn toàn trách nhiệm với quyết định sử dụng phần mềm của mình.</p>
+    </div>
+    <label class="dc-check" id="dc-check-wrap">
+      <input type="checkbox" id="dc-check" onchange="onDisclaimerCheck()">
+      <span>Tôi đã đọc, hiểu và đồng ý với nội dung trên.</span>
+    </label>
+    <button type="button" id="dc-agree" class="btn-submit" onclick="agreeDisclaimer()" disabled>Đồng ý &amp; Tiếp tục</button>
+    <button type="button" class="dc-cancel" onclick="closeDisclaimer()">Để tôi cân nhắc thêm</button>
   </div>
 </div>
 
@@ -928,7 +973,7 @@ document.addEventListener('keydown', e => {
     if (e.key === 'Escape') closeLightbox();
     if (e.key === 'ArrowRight') stepLightbox(1);
     if (e.key === 'ArrowLeft') stepLightbox(-1);
-  } else if (e.key === 'Escape') closeOfflineModal();
+  } else if (e.key === 'Escape') { closeOfflineModal(); closeDisclaimer(); }
 });
 
 /* ---------- Offline key ---------- */
@@ -1067,6 +1112,35 @@ function checkFormReady() {
   document.getElementById('phone-error').style.display = (phone.length === 10 && !okPhone) ? 'block' : 'none';
   if (isEmail(email) && okPhone) { btn.classList.add('ready'); btn.disabled = false; }
   else { btn.classList.remove('ready'); btn.disabled = true; }
+}
+
+/* ---------- Miễn trừ trách nhiệm trước khi tạo QR ---------- */
+function openDisclaimer() {
+  const btn = document.getElementById('btn-generate');
+  if (btn.disabled || btn.classList.contains('done')) return;
+  const cb = document.getElementById('dc-check');
+  cb.checked = false; onDisclaimerCheck();
+  document.getElementById('disclaimer-modal').style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+  track('mo_mien_tru');
+}
+function closeDisclaimer() {
+  const m = document.getElementById('disclaimer-modal');
+  if (m.style.display !== 'flex') return;
+  m.style.display = 'none';
+  document.body.style.overflow = '';
+}
+function onDisclaimerCheck() {
+  const on = document.getElementById('dc-check').checked;
+  const b = document.getElementById('dc-agree');
+  b.disabled = !on; b.classList.toggle('ready', on);
+  document.getElementById('dc-check-wrap').classList.toggle('on', on);
+}
+function agreeDisclaimer() {
+  if (!document.getElementById('dc-check').checked) return;
+  track('dong_y_mien_tru');
+  closeDisclaimer();
+  generateQR();
 }
 
 function generateQR() {
