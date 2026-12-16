@@ -1099,8 +1099,7 @@ function renderWho() {
   } else {
     sum.innerHTML = '<b>' + tenGoi(soNguoi) + ':</b> ' + vnd(selectedPackageAmount) + ' · ' + soNguoi + ' key riêng, dùng 1 năm.' +
       '<br>Giá gốc ' + vnd(giaGoc(soNguoi)) + ' · <span class="save">tiết kiệm ' + vnd(tietKiem(soNguoi)) + ' (' + phanTram(soNguoi) + ')</span>' +
-      '<br>Mỗi người ' + moiNguoi(soNguoi) + '/năm' +
-      '<small>' + (soNguoi === 5 ? 'Nhóm 5 người, tác giả xin nhận phần của 4 🙏 ' : '') + 'Một người đại diện chuyển khoản, toàn bộ key gửi về email người đại diện.</small>';
+      '<br>Mỗi người ' + moiNguoi(soNguoi) + '/năm';
     label.textContent = tenGoi(soNguoi) + ' · 1 năm';
     note.textContent = soNguoi + ' key riêng, mỗi người dùng trên máy của mình. Một người đại diện chuyển khoản qua QR, nhận đủ key tự động.';
   }
