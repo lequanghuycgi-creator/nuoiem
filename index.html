@@ -301,7 +301,10 @@
   .plan .p-label { font-size: 14px; font-weight: 600; color: var(--gold-light); }
   .plan h3 { font-size: 26px; letter-spacing: -.02em; margin: 6px 0 26px; }
   .plan .amount { font-size: clamp(48px, 6vw, 64px); font-weight: 800; letter-spacing: -.04em; line-height: 1; }
-  .plan .amount small { font-size: 18px; font-weight: 500; opacity: .7; letter-spacing: 0; }
+  .plan .was { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 15px; color: rgba(255,255,255,.75); }
+  .plan .was s { text-decoration-thickness: 1.5px; }
+  .plan .was b { font-size: 13px; font-weight: 700; color: #1b1206; background: var(--gold-light); padding: 3px 10px; border-radius: 999px; }
+  .plan .amount small { display: inline-block; white-space: nowrap; font-size: 18px; font-weight: 500; opacity: .7; letter-spacing: 0; }
   .plan .note { margin: 14px 0 30px; color: rgba(255,255,255,.8); font-size: 15.5px; }
   .plan ul { list-style: none; display: grid; gap: 12px; position: relative; z-index: 1; }
   .plan li { display: flex; gap: 10px; font-size: 15.5px; color: rgba(255,255,255,.92); }
@@ -743,6 +746,7 @@
       <div class="plan reveal">
         <div class="p-label" id="plan-label">Gói 1 năm</div>
         <h3>Phiên bản VIP đầy đủ</h3>
+        <div class="was" id="plan-was">Giá gốc <s>1.000.000đ</s> <b>Tiết kiệm 101.000đ</b></div>
         <div class="amount" id="plan-amount">899.000đ <small>/ năm</small></div>
         <p class="note" id="plan-note">Chưa đến 2.500đ mỗi ngày. Thanh toán một lần qua QR ngân hàng, nhận key tự động.</p>
         <ul>
@@ -1053,6 +1057,11 @@ function submitOfflineSearch(e) {
 /* ---------- VIP payment ---------- */
 // Số tiền hiển thị trước khi tạo QR. Số tiền thật trên QR do Apps Script trả về (nguồn duy nhất).
 const LOI_CAM_ON = { 1: 899000, 2: 1699000, 3: 2399000, 4: 2999000, 5: 3599000 };
+// Giá gốc: 500.000đ / 6 tháng = 1.000.000đ / người / năm
+const GIA_GOC_NAM = 1000000;
+const giaGoc = n => GIA_GOC_NAM * n;
+const tietKiem = n => giaGoc(n) - LOI_CAM_ON[n];
+const phanTram = n => Math.round(tietKiem(n) * 100 / giaGoc(n)) + '%';
 let soNguoi = 1;
 let selectedPackageAmount = LOI_CAM_ON[1];
 const vnd = n => n.toLocaleString('vi-VN') + 'đ';
@@ -1080,15 +1089,17 @@ function renderWho() {
   const amount = document.getElementById('plan-amount');
   const note = document.getElementById('plan-note');
   amount.innerHTML = vnd(selectedPackageAmount) + ' <small>/ năm</small>';
+  document.getElementById('plan-was').innerHTML = 'Giá gốc <s>' + vnd(giaGoc(soNguoi)) + '</s> <b>Tiết kiệm ' + vnd(tietKiem(soNguoi)) + '</b>';
   if (soNguoi === 1) {
     sum.innerHTML = '<b>Cá nhân:</b> ' + vnd(selectedPackageAmount) + ' · 1 key, dùng 1 năm.' +
+      '<br>Giá gốc 500.000đ/6 tháng (' + vnd(giaGoc(1)) + '/năm) · <span class="save">tiết kiệm ' + vnd(tietKiem(1)) + ' (' + phanTram(1) + ')</span>' +
       '<small>Cùng phòng, cùng đội dùng chung? Chọn gói nhóm, càng nhiều anh chị em thì phần mỗi người càng nhẹ.</small>';
     label.textContent = 'Gói cá nhân · 1 năm';
     note.textContent = 'Chưa đến 2.500đ mỗi ngày. Thanh toán một lần qua QR ngân hàng, nhận key tự động.';
   } else {
-    const save = Math.round((LOI_CAM_ON[1] - LOI_CAM_ON[soNguoi] / soNguoi) / 1000) * 1000;
     sum.innerHTML = '<b>' + tenGoi(soNguoi) + ':</b> ' + vnd(selectedPackageAmount) + ' · ' + soNguoi + ' key riêng, dùng 1 năm.' +
-      '<br>Mỗi người ' + moiNguoi(soNguoi) + ' · <span class="save">tiết kiệm ~' + vnd(save) + '</span>' +
+      '<br>Giá gốc ' + vnd(giaGoc(soNguoi)) + ' · <span class="save">tiết kiệm ' + vnd(tietKiem(soNguoi)) + ' (' + phanTram(soNguoi) + ')</span>' +
+      '<br>Mỗi người ' + moiNguoi(soNguoi) + '/năm' +
       '<small>' + (soNguoi === 5 ? 'Nhóm 5 người, tác giả xin nhận phần của 4 🙏 ' : '') + 'Một người đại diện chuyển khoản, toàn bộ key gửi về email người đại diện.</small>';
     label.textContent = tenGoi(soNguoi) + ' · 1 năm';
     note.textContent = soNguoi + ' key riêng, mỗi người dùng trên máy của mình. Một người đại diện chuyển khoản qua QR, nhận đủ key tự động.';
