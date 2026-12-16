@@ -458,6 +458,36 @@
     .ba-col { padding: 28px 22px; }
   }
   @media (max-width: 420px) { .brand span { display: none; } }
+
+  /* ---------- Bản tin Tài chính & Thuế ---------- */
+  .news-sec { background: var(--surface-2); border-top: 1px solid var(--line); }
+  .news { max-width: 880px; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 30px 60px -30px rgba(60,10,10,.18); overflow: hidden; text-align: left; }
+  .news-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 22px 26px; border-bottom: 1px solid var(--line); background: linear-gradient(90deg, var(--brand-soft), #fff 70%); }
+  .news-head h3 { font-size: 20px; letter-spacing: -.01em; display: flex; align-items: center; gap: 10px; }
+  .news-head h3::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 4px rgba(163,25,28,.15); }
+  .news-date { font-size: 13.5px; color: var(--ink-3); margin-top: 2px; }
+  .news-tabs { display: flex; gap: 4px; background: var(--surface-2); padding: 4px; border-radius: 999px; }
+  .news-tabs button { border: 0; background: none; font: inherit; font-size: 14px; font-weight: 600; color: var(--ink-2); padding: 7px 14px; border-radius: 999px; cursor: pointer; }
+  .news-tabs button[aria-selected="true"] { background: #fff; color: var(--brand); box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+  .news-list { list-style: none; }
+  .news-list li { border-bottom: 1px solid var(--line); }
+  .news-list li:last-child { border-bottom: 0; }
+  .news-list a { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; padding: 15px 26px; text-decoration: none; transition: background .2s; }
+  .news-list a:hover { background: #fdfbf7; }
+  .news-list a:hover .n-title { color: var(--brand); }
+  .n-tag { grid-row: span 2; align-self: start; margin-top: 3px; min-width: 70px; text-align: center; font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
+  .n-tag.thue { background: var(--brand-soft); color: var(--brand); }
+  .n-tag.taichinh { background: var(--warm-soft); color: var(--warm); }
+  .n-title { font-size: 16px; font-weight: 600; line-height: 1.45; color: var(--ink); }
+  .n-meta { font-size: 13px; color: var(--ink-3); }
+  .news-empty { padding: 36px 26px; text-align: center; color: var(--ink-3); font-size: 15px; }
+  .news-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px 26px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); }
+  .news-more { border: 0; background: none; font: inherit; font-size: 14px; font-weight: 600; color: var(--brand); cursor: pointer; padding: 0; }
+  @media (max-width: 600px) {
+    .news-head, .news-list a, .news-foot { padding-left: 18px; padding-right: 18px; }
+    .news-list a { grid-template-columns: 1fr; }
+    .n-tag { grid-row: auto; justify-self: start; }
+  }
 </style>
 </head>
 <body>
@@ -478,6 +508,7 @@
       <a href="#demo">Giao diện</a>
       <a href="#so-sanh">So sánh</a>
       <a href="#hoi-dap">Hỏi đáp</a>
+      <a href="#ban-tin">Bản tin</a>
       <details class="dd">
         <summary>Công cụ</summary>
         <div class="dd-menu">
@@ -853,6 +884,34 @@
         <p>Key Offline cho phép phần mềm chạy không cần kết nối Internet, phù hợp với máy tính trong mạng nội bộ. Nhập key nhận qua email, sau đó nhập Mã máy (HWID) lấy từ sheet TT_BANQUYEN.<br><button type="button" class="btn btn-primary btn-sm" style="margin-top:14px" onclick="openOfflineModal()">Lấy Key Offline</button></p></details>
       <details class="reveal"><summary>Bản Free dùng được những gì?</summary>
         <p>Bản Free cho phép tải hóa đơn mua vào và bán ra nhiều năm, lấy dữ liệu TNCN nhiều nguồn, lập phiếu phân tích và xuất Tờ trình, Thông báo. Xem chi tiết ở bảng so sánh phía trên.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BẢN TIN TÀI CHÍNH & THUẾ ============ -->
+<section class="section tight news-sec" id="ban-tin">
+  <div class="wrap">
+    <div class="center" style="margin-bottom:40px">
+      <h2 class="title reveal">Bản tin <em>Tài chính &amp; Thuế</em>.</h2>
+      <p class="sub reveal d1" style="margin-top:14px">Tin mới trong ngày, tự động cập nhật lúc 7 giờ sáng.</p>
+    </div>
+    <div class="news reveal d2">
+      <div class="news-head">
+        <div>
+          <h3>Bản tin sáng</h3>
+          <div class="news-date" id="news-date">Đang tải…</div>
+        </div>
+        <div class="news-tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-cat="all">Tất cả</button>
+          <button role="tab" aria-selected="false" data-cat="thue">Thuế</button>
+          <button role="tab" aria-selected="false" data-cat="taichinh">Tài chính</button>
+        </div>
+      </div>
+      <ul class="news-list" id="news-list"></ul>
+      <div class="news-foot">
+        <span>Tổng hợp tự động từ các báo điện tử. Nội dung thuộc về nguồn đăng.</span>
+        <button class="news-more" id="news-more" hidden>Xem thêm tin</button>
+      </div>
     </div>
   </div>
 </section>
@@ -1237,6 +1296,44 @@ document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.clas
   window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   window.addEventListener('resize', update);
   update();
+})();
+
+/* ---------- Bản tin Tài chính & Thuế ---------- */
+(function () {
+  const list = document.getElementById('news-list'), more = document.getElementById('news-more'), dateEl = document.getElementById('news-date');
+  const TZ = 'Asia/Ho_Chi_Minh', CAT = { thue: 'Thuế', taichinh: 'Tài chính' }, STEP = 6;
+  let items = [], cat = 'all', shown = STEP;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const safeUrl = u => /^https?:\/\//i.test(u) ? u : '#';
+  const ago = t => {
+    const m = Math.round((Date.now() - new Date(t)) / 60000);
+    if (m < 60) return Math.max(m, 1) + ' phút trước';
+    if (m < 24 * 60) return Math.round(m / 60) + ' giờ trước';
+    return new Date(t).toLocaleString('vi-VN', { timeZone: TZ, hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' });
+  };
+  function render() {
+    const rows = items.filter(it => cat === 'all' || it.cat === cat);
+    if (!rows.length) { list.innerHTML = '<li class="news-empty">Chưa có tin. Bản tin mới sẽ có lúc 7 giờ sáng.</li>'; more.hidden = true; return; }
+    list.innerHTML = rows.slice(0, shown).map(it =>
+      `<li><a href="${esc(safeUrl(it.link))}" target="_blank" rel="noopener nofollow">
+        <span class="n-tag ${it.cat === 'thue' ? 'thue' : 'taichinh'}">${CAT[it.cat] || 'Tin'}</span>
+        <span class="n-title">${esc(it.title)}</span>
+        <span class="n-meta">${esc(it.source)} · ${ago(it.time)}</span></a></li>`).join('');
+    more.hidden = rows.length <= shown;
+  }
+  document.querySelectorAll('.news-tabs button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.news-tabs button').forEach(x => x.setAttribute('aria-selected', x === b));
+    cat = b.dataset.cat; shown = STEP; render();
+  }));
+  more.addEventListener('click', () => { shown += STEP * 2; render(); });
+  fetch('data/ban-tin.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
+    items = Array.isArray(d.items) ? d.items : [];
+    dateEl.textContent = d.updated
+      ? new Date(d.updated).toLocaleDateString('vi-VN', { timeZone: TZ, weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' }).replace(/^./, c => c.toUpperCase())
+        + ' · cập nhật ' + new Date(d.updated).toLocaleTimeString('vi-VN', { timeZone: TZ, hour: '2-digit', minute: '2-digit' })
+      : 'Bản tin đầu tiên sẽ có lúc 7 giờ sáng';
+    render();
+  }).catch(() => { dateEl.textContent = 'Không tải được bản tin'; items = []; render(); });
 })();
 </script>
 </body>

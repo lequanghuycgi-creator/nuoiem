@@ -1,0 +1,51 @@
+name: Bản tin Tài chính & Thuế (7h sáng)
+
+on:
+  schedule:
+    # 23:45 UTC = 06:45 giờ Việt Nam. GitHub thường chạy lịch trễ 5–15 phút,
+    # nên đặt sớm hơn để bản tin có sẵn trước 7:00.
+    - cron: "45 23 * * *"
+  workflow_dispatch: # cho phép bấm chạy tay ở tab Actions
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  update-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Lấy tin
+        run: node scripts/ban-tin.mjs
+      - name: Lưu bản tin vào repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add data/ban-tin.json
+          if git diff --cached --quiet; then
+            echo "Không có thay đổi."
+          else
+            git commit -m "Bản tin $(TZ=Asia/Ho_Chi_Minh date +%d/%m/%Y)"
+            git push
+          fi
+      # Lượt push bằng GITHUB_TOKEN không kích hoạt deploy.yml, nên deploy luôn ở đây.
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+      - id: deployment
+        uses: actions/deploy-pages@v4
