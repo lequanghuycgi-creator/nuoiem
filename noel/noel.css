@@ -1,0 +1,285 @@
+/* ==========================================================
+   CHỦ ĐỀ GIÁNG SINH – kiemtrathue.vn
+   Mọi luật đều nằm dưới html.noel. Bỏ class "noel" là trang về giao diện cũ.
+   Thời gian bật/tắt: đoạn script nhỏ trong <head> của từng trang.
+   ========================================================== */
+
+html.noel {
+  --bg: #eef4f1;
+  --surface-2: #e4eee9;
+  --line: #d5e2dc;
+  --ink: #12211c;
+  --ink-2: #43554e;
+  --ink-3: #6f8279;
+  --brand: #b3161b;
+  --brand-ink: #860f14;
+  --pine-0: #04120f;
+  --pine-1: #08251e;
+  --pine-2: #0e3a2f;
+  --pine-3: #1a5a48;
+  --snow: #ffffff;
+  --frost: #dbe8e3;
+  --cream: #fdf6e6;
+  background: var(--bg);
+}
+
+/* ---------- Thanh thông báo ---------- */
+.noel .announce { background: linear-gradient(90deg, #6d0d11, #a3171b 50%, #6d0d11); color: #ffeede; }
+.noel .announce b { color: #ffe09a; }
+
+/* ---------- Thanh menu kính + dây đèn ---------- */
+.noel .nav { background: rgba(6,32,26,.9); backdrop-filter: blur(20px) saturate(1.7); -webkit-backdrop-filter: blur(20px) saturate(1.7); border-bottom: 0; box-shadow: inset 0 1px 0 rgba(255,255,255,.12), inset 0 -1px 0 rgba(255,255,255,.07); }
+.noel .nav::before { display: none; }
+.noel .nav .wrap { position: relative; z-index: 2; }
+.noel .brand { color: var(--cream); position: relative; }
+.noel .brand img { width: 32px; height: 32px; padding: 4px; border-radius: 9px; background: var(--cream); }
+.n-hat { position: absolute; left: -9px; top: -13px; width: 32px; height: 25px; transform: rotate(-14deg); transform-origin: 30% 90%; pointer-events: none; }
+.noel .brand:hover .n-hat { animation: n-hat .7s cubic-bezier(.2,.7,.2,1); }
+@keyframes n-hat { 40% { transform: translateY(-7px) rotate(8deg); } }
+.noel .nav-links > a, .noel .dd > summary { color: rgba(253,246,230,.8); }
+.noel .nav-links > a:hover, .noel .nav-links > a.active, .noel .dd > summary:hover { color: #fff; }
+.noel .nav-actions .btn-ghost { color: var(--cream); border-color: rgba(253,246,230,.32); }
+.noel .nav-actions .btn-ghost:hover { background: rgba(253,246,230,.12); }
+.n-lights { position: absolute; left: 0; right: 0; top: 100%; height: 34px; pointer-events: none; overflow: visible; z-index: 1; }
+.n-lights svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.n-lights .wire { fill: none; stroke: #0d3a2f; stroke-width: 1.6; }
+.n-bulb { transform-box: fill-box; transform-origin: 50% 0; animation: n-sway 3.6s ease-in-out infinite alternate; }
+.n-bulb:nth-child(3n) { animation-duration: 4.4s; animation-delay: -1.4s; }
+.n-bulb .glass { fill: color-mix(in srgb, var(--c) 38%, #1d3b33); transition: fill .5s; }
+.n-bulb .halo { fill: var(--c); opacity: 0; transition: opacity .6s; }
+.n-bulb.lit .glass { fill: var(--c); }
+.n-bulb.lit .halo { opacity: .3; animation: n-glow 2.8s ease-in-out infinite alternate; }
+.n-bulb.lit:nth-child(2n) .halo { animation-delay: -1.3s; }
+@keyframes n-sway { from { rotate: -6deg; } to { rotate: 6deg; } }
+@keyframes n-glow { from { opacity: .16; } to { opacity: .42; } }
+
+.noel .nav { transition: background .4s; }
+.noel .nav.n-top { background: rgba(7,34,28,.5); }
+
+/* ---------- Nút ---------- */
+.noel .btn-primary, .noel .btn-submit.ready { background: linear-gradient(180deg, #cf2429, #a81317); box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 6px 18px -6px rgba(150,16,20,.55); }
+.noel .btn-primary:hover, .noel .btn-submit.ready:hover { background: linear-gradient(180deg, #dd2f34, #b3161b); }
+.noel .btn-submit.done { background: var(--ok); box-shadow: none; }
+.noel .btn-gold { background: linear-gradient(180deg, #f6d77f, #dba625); box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 8px 22px -8px rgba(217,165,33,.6); }
+.noel .btn:active, .noel .btn-submit.ready:active { transform: translateY(1px) scale(.985); }
+.noel .btn.n-capped { position: relative; }
+.noel .btn .n-cap { width: 100%; height: 26px; }
+.noel :focus-visible { outline: 3px solid #e9bd4b; outline-offset: 3px; }
+
+/* ---------- Tuyết đọng trên mép khung ---------- */
+.n-cap { position: absolute; left: 0; bottom: calc(100% - 4px); height: 26px; width: 100%; overflow: visible; pointer-events: none; z-index: 3; transform-origin: 50% 100%; transform: scaleY(0); transition: transform 1.6s cubic-bezier(.2,.8,.2,1) .35s; filter: drop-shadow(0 2px 2px rgba(20,60,50,.2)); }
+.n-cap.in { transform: none; }
+
+/* ---------- Hero: đêm Noel ---------- */
+.noel .hero { margin-top: -60px; }   /* nền trời chui dưới thanh menu kính */
+.noel .hero { position: relative; isolation: isolate; overflow: clip; background: linear-gradient(180deg, var(--pine-0), var(--pine-2)); color: var(--cream); }
+.noel .hero.n-ready { background: var(--snow); }
+.noel .hero:not(#top).n-ready { background: var(--bg); --snow: var(--bg); }
+.noel .hero > .wrap { position: relative; z-index: 2; }
+.n-sky { position: absolute; left: 0; right: 0; top: 0; z-index: 0; overflow: clip; background: linear-gradient(180deg, var(--pine-0), var(--pine-2) 78%, var(--pine-3)); }
+.n-sky canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.n-hills { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; }
+.n-hills.back { height: 330px; }
+.n-hills.front { height: 230px; }
+.n-sleigh { position: absolute; top: 74px; left: 0; width: 176px; opacity: 0; animation: n-fly 34s linear 5s infinite; }
+@keyframes n-fly {
+  0% { transform: translate(-220px, 46px) rotate(-6deg); opacity: 0; }
+  2% { opacity: .95; }
+  22% { transform: translate(50vw, 0) rotate(-1deg); }
+  42% { transform: translate(calc(100vw + 40px), 34px) rotate(4deg); opacity: .95; }
+  43%, 100% { transform: translate(calc(100vw + 40px), 40px); opacity: 0; }
+}
+.noel .hero .display em, .noel .hero h1 em { color: #ffdc8a; }
+.noel .hero .sub { color: rgba(253,246,230,.84); }
+.noel .hero .product-name { color: #ffdc8a; }
+.noel .hero-note, .noel .dl-meta { color: rgba(253,246,230,.72); }
+.noel .dl-meta b { color: var(--cream); }
+.noel .hero .pill { color: var(--cream); background: rgba(253,246,230,.1); box-shadow: inset 0 0 0 1px rgba(253,246,230,.2); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.noel .hero .pill i { background: #7ee2a8; }
+.noel .hero .btn-ghost { color: var(--cream); border-color: rgba(253,246,230,.38); background: rgba(253,246,230,.07); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.noel .hero .btn-ghost:hover { background: rgba(253,246,230,.17); }
+.noel .hero-stage::before { display: none; }
+.noel .device { overflow: visible; border-color: rgba(12,50,40,.16); box-shadow: 0 50px 90px -34px rgba(8,50,40,.5), 0 0 0 8px rgba(255,255,255,.55); }
+.noel .device-bar { border-radius: 15px 15px 0 0; background: #f2f6f3; }
+.noel .hero:not(#top) .device img { border-radius: 0 0 15px 15px; }
+.noel .shot-cap { color: var(--ink-3); }
+
+.n-tree { position: relative; border: 0; background: none; padding: 0; cursor: pointer; font-family: inherit; color: inherit; display: block; -webkit-tap-highlight-color: transparent; }
+.n-gifts { position: absolute; left: 50%; bottom: 96px; width: 270px; transform: translateX(-50%); overflow: visible; }
+.n-greet { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); white-space: nowrap; font-family: 'Grenze Gotisch', 'Lora', serif; font-weight: 600; font-size: clamp(44px, 4.6vw, 66px); line-height: 1; color: var(--brand); }
+.n-tip { position: absolute; left: 50%; bottom: -14px; transform: translateX(-50%); white-space: nowrap; font-size: 13.5px; color: var(--ink-2); }
+
+@media (min-width: 961px) {
+  .noel #top.hero { padding-top: 112px; text-align: left; }
+  .noel #top.hero > .wrap:not(.hero-stage) { display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr); column-gap: 24px; justify-items: start; align-content: start; }
+  .noel #top.hero > .wrap:not(.hero-stage) > * { grid-column: 1; }
+  .noel #top.hero > .wrap > .n-tree { grid-column: 2; grid-row: 1 / span 8; justify-self: stretch; height: 660px; }
+  .noel #top.hero .display { font-size: clamp(40px, 5vw, 62px); }
+  .noel #top.hero .sub { margin: 22px 0 30px; max-width: 560px; }
+  .noel #top.hero .cta { justify-content: flex-start; }
+  .noel #top.hero .product-name { justify-content: flex-start; font-size: clamp(14px, 1.32vw, 18px); letter-spacing: .05em; white-space: nowrap; margin-bottom: 18px; }
+  .noel #top.hero .product-name::before, .noel #top.hero .product-name::after { display: none; }
+  .noel #top.hero .hero-stage { margin-top: 64px; }
+}
+@media (max-width: 960px) {
+  .noel #top.hero { padding-top: 124px; }
+  .noel #top.hero > .wrap > .n-tree { width: 100%; height: 460px; margin-top: 12px; }
+  .n-gifts { bottom: 84px; width: 210px; }
+  .n-greet { font-size: 48px; bottom: 20px; }
+  .n-tip { bottom: 0; }
+  .noel .hero-stage { margin-top: 34px; }
+  .n-hills.back { height: 250px; }
+  .n-hills.front { height: 190px; }
+  .n-lights { height: 26px; }
+  .n-sleigh { width: 122px; top: 72px; }
+}
+
+/* ---------- Dải tuyết nối giữa các phần ---------- */
+.noel .section { position: relative; }
+.n-drift { position: absolute; left: 0; right: 0; bottom: 100%; height: 64px; margin-bottom: -1px; width: 100%; pointer-events: none; z-index: 1; }
+.n-drift.down { bottom: auto; top: 0; margin: -1px 0 0; transform: scaleY(-1); height: 44px; }
+
+/* ---------- Dòng thời gian: dây đèn mờ dần theo ngày dài ---------- */
+.noel .timeline::before { left: 9px; width: 2px; background: #14493b; }
+.noel .scene::before { left: 0; top: 4px; width: 20px; height: 28px; border: 0; border-radius: 50% 50% 50% 50% / 38% 38% 62% 62%; background: radial-gradient(circle at 34% 34%, #fff8dc, #ffc93c 52%, #dc9a12); box-shadow: 0 -5px 0 -1px #14493b, 0 0 22px 6px rgba(255,196,60,.55); }
+.noel .scene:nth-child(2)::before { background: radial-gradient(circle at 34% 34%, #ffe3df, #e2383d 50%, #a81317); box-shadow: 0 -5px 0 -1px #14493b, 0 0 18px 4px rgba(226,56,61,.42); }
+.noel .scene:nth-child(3)::before { background: radial-gradient(circle at 34% 34%, #d8f5e6, #2f9d68 50%, #1a6a46); box-shadow: 0 -5px 0 -1px #14493b, 0 0 12px 2px rgba(47,157,104,.32); }
+.noel .scene:nth-child(4)::before { background: radial-gradient(circle at 34% 34%, #8fa39b, #4a5e56 60%, #31423b); box-shadow: 0 -5px 0 -1px #14493b; animation: n-dying 5s steps(1) infinite; }
+@keyframes n-dying { 0%, 62%, 66%, 71%, 100% { filter: none; } 60%, 64%, 69% { filter: brightness(1.9) sepia(.8) saturate(2.4); } }
+
+/* ---------- Các phần tối ---------- */
+.noel .section.dark { background: radial-gradient(900px 480px at 50% 110%, #14503f, transparent 70%), linear-gradient(180deg, #061c17, #0a2e25); color: var(--cream); }
+.noel .section.dark.warm, .noel .cross { background: radial-gradient(760px 460px at 50% 32%, #b02a24 0%, #7c1216 46%, #4a090d 100%); color: var(--cream); }
+.noel .story-text, .noel .cross .sub { color: rgba(253,246,230,.84); }
+.noel .section.dark .quote::before { filter: drop-shadow(0 0 14px rgba(255,205,90,.8)); }
+
+/* Quả cầu tuyết */
+.n-globe { position: relative; display: block; width: 300px; height: 330px; margin: 0 auto 34px; border: 0; background: none; padding: 0; cursor: grab; -webkit-tap-highlight-color: transparent; }
+.n-globe svg, .n-globe canvas { position: absolute; left: 0; top: 0; width: 300px; height: 330px; }
+.n-globe.shake { animation: n-shake .7s ease-in-out; }
+@keyframes n-shake { 15% { transform: rotate(-9deg) translateX(-10px); } 35% { transform: rotate(8deg) translateX(9px); } 55% { transform: rotate(-6deg) translateX(-6px); } 78% { transform: rotate(3deg); } }
+.n-globe-tip { display: block; margin: -20px 0 30px; font-size: 14px; color: rgba(253,246,230,.75); }
+
+/* ---------- Trước / Sau: hộp quà ---------- */
+.noel .after { position: relative; border: 0; border-top: 0; box-shadow: 0 34px 70px -34px rgba(120,16,20,.5), 0 0 0 1px var(--line); padding-top: 64px; }
+.noel .after::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 26px; border-radius: 24px 24px 0 0; background: linear-gradient(180deg, #cf2429, #a81317); }
+.n-bow { position: absolute; pointer-events: none; overflow: visible; filter: drop-shadow(0 5px 6px rgba(70,8,10,.3)); }
+.noel .after .n-bow { width: 132px; right: 34px; top: -28px; }
+
+/* ---------- Tính năng ---------- */
+.noel .f-shot { position: relative; overflow: visible; }
+.noel .f-shot img { border-radius: 15px; }
+.noel .label { display: inline-flex; align-items: center; gap: 9px; }
+.noel .label::before { content: ""; width: 26px; height: 18px; flex: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 18'%3E%3Cpath d='M12 11C9 5 5 4 1 5c1 2 0 3 0 5 3 0 3 2 6 2 1 1 3 1 5-1zM14 11c3-6 7-7 11-6-1 2 0 3 0 5-3 0-3 2-6 2-1 1-3 1-5-1z' fill='%231e7a46'/%3E%3Ccircle cx='13' cy='12' r='3' fill='%23c71f24'/%3E%3Ccircle cx='10' cy='15' r='2.6' fill='%23c71f24'/%3E%3Ccircle cx='16' cy='15' r='2.6' fill='%23b3161b'/%3E%3C/svg%3E") center / contain no-repeat; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .noel .f-shot { animation: n-rise linear both; animation-timeline: view(); animation-range: entry 0% cover 38%; }
+    @keyframes n-rise { from { scale: .9; rotate: 1.6deg; } to { scale: 1; rotate: 0deg; } }
+    .noel .n-hills.back { animation: n-par linear both; animation-timeline: scroll(); animation-range: 0 900px; }
+    @keyframes n-par { to { translate: 0 60px; } }
+  }
+}
+
+/* Phân hệ: thẻ quà */
+.noel .module { position: relative; border: 0; border-radius: 6px 6px 16px 16px; padding-top: 50px; filter: drop-shadow(0 12px 18px rgba(16,60,48,.13)); clip-path: polygon(26px 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 0 100%, 0 26px); }
+.noel .module::before { content: ""; position: absolute; left: 50%; top: 13px; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; background: var(--bg); box-shadow: 0 0 0 4px #dba625; }
+.noel .modules .module:nth-child(1) { background: linear-gradient(#fff, #fff) 0 44px no-repeat, #b3161b; }
+.noel .modules .module:nth-child(2) { background: linear-gradient(#fff, #fff) 0 44px no-repeat, #14503f; }
+.noel .modules .module:nth-child(3) { background: linear-gradient(#fff, #fff) 0 44px no-repeat, #b3161b; }
+.noel .modules .module:nth-child(4) { background: linear-gradient(#fff, #fff) 0 44px no-repeat, #14503f; }
+.noel .modules .module { padding-top: 66px; }
+
+/* ---------- Con số: quả châu ---------- */
+.noel .numbers { padding-top: 96px; }
+.noel .num { position: relative; transform-origin: 50% -200px; rotate: var(--sw, 0deg); }
+.noel .num::before { content: ""; position: absolute; left: 50%; bottom: calc(100% + 10px); width: 1.5px; height: 260px; background: linear-gradient(180deg, transparent, #b8892a 40%); }
+.noel .num b { position: relative; display: grid; place-items: center; width: 178px; height: 178px; margin: 0 auto; border-radius: 50%; font-size: 62px; color: #fff8e6; -webkit-text-fill-color: currentColor;
+  background: radial-gradient(circle at 32% 26%, rgba(255,255,255,.85) 0 3%, rgba(255,255,255,.2) 12%, transparent 26%), radial-gradient(circle at 70% 84%, rgba(255,190,150,.45), transparent 34%), radial-gradient(circle at 40% 34%, #d8292e, #a51317 52%, #5c070b);
+  box-shadow: 0 26px 40px -16px rgba(90,10,14,.5); text-shadow: 0 2px 6px rgba(50,4,6,.45); }
+.noel .num b::before { content: ""; position: absolute; top: -13px; left: 50%; width: 34px; height: 19px; margin-left: -17px; border-radius: 5px 5px 3px 3px; background: repeating-linear-gradient(90deg, #c08f22 0 4px, #f4d27a 4px 8px); }
+.noel .num:nth-child(1) b { font-size: 44px; letter-spacing: -.03em; }
+.noel .num:nth-child(2) b { background: radial-gradient(circle at 32% 26%, rgba(255,255,255,.8) 0 3%, rgba(255,255,255,.2) 12%, transparent 26%), radial-gradient(circle at 70% 84%, rgba(150,255,210,.35), transparent 34%), radial-gradient(circle at 40% 34%, #23805f, #0f4a39 54%, #06251c); box-shadow: 0 26px 40px -16px rgba(8,60,46,.55); text-shadow: 0 2px 6px rgba(2,30,22,.5); }
+.noel .num:nth-child(3) b { color: #3d2703; text-shadow: none; background: radial-gradient(circle at 32% 26%, #fff 0 3%, rgba(255,255,255,.5) 12%, transparent 28%), radial-gradient(circle at 40% 34%, #ffe49a, #e0ac30 56%, #9c6d0d); box-shadow: 0 26px 40px -16px rgba(140,96,12,.5); }
+.noel .num:nth-child(4) b { color: var(--brand); text-shadow: none; background: radial-gradient(circle at 32% 26%, #fff 0 5%, transparent 28%), radial-gradient(circle at 40% 34%, #fffdf6, #f0e7d2 58%, #c8b893); box-shadow: 0 26px 40px -16px rgba(110,95,60,.45); }
+.noel .num span { margin-top: 20px; }
+
+/* ---------- Ba bước: kẹo gậy ---------- */
+.noel .step::before { border-top: 0; padding-top: 28px; color: var(--brand); background: repeating-linear-gradient(-52deg, #c71f24 0 11px, #fff 11px 17px, #14704f 17px 21px, #fff 21px 27px) 0 0 / 100% 12px no-repeat; }
+
+/* ---------- Bảng so sánh, thẻ mua ---------- */
+.noel .compare { box-shadow: 0 34px 70px -40px rgba(12,60,48,.45); }
+.noel .compare::before, .noel .n-knit { content: ""; display: block; height: 76px; background: #7d1215 url("len.svg") 50% 50% / auto 76px repeat-x; }
+.noel th { background: #f3f8f5; }
+.noel th, .noel td { border-bottom-color: #e4ede8; }
+.noel .compare-toggle:hover { background: #f3f8f5; }
+.noel .plan { overflow: visible; background: radial-gradient(520px 340px at 12% 0%, #cf2c30, transparent 70%), linear-gradient(155deg, #ad1a1e, #6d0c10); }
+.noel .plan::after { left: auto; right: 20px; bottom: 0; top: 0; width: 40px; height: auto; opacity: 1; clip-path: none; background: linear-gradient(90deg, #b98718, #f3cf73 30%, #e4b43c 60%, #a97911); z-index: 0; }
+.noel .plan > * { position: relative; z-index: 1; }
+.noel .plan > .n-bow { position: absolute; z-index: 2; width: 146px; right: -33px; top: -38px; }
+.noel .plan li, .noel .plan .note { padding-right: 34px; }
+.noel .plan .amount { width: fit-content; max-width: calc(100% - 26px); font-size: clamp(44px, 5vw, 58px); }
+.noel .card { position: relative; border-color: transparent; box-shadow: 0 0 0 1px var(--line), 0 34px 70px -40px rgba(12,60,48,.4); }
+.noel .modal-overlay { background: rgba(4,20,16,.62); }
+
+/* ---------- Trang công cụ ---------- */
+.noel .hero:not(#top) { padding-top: 136px; }
+.noel .wn-card { position: relative; border-top: 0; padding-top: 58px; }
+.noel .wn-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 24px; border-radius: 21px 21px 0 0; background: repeating-linear-gradient(-52deg, #c71f24 0 14px, #fff 14px 28px, #14704f 28px 33px, #fff 33px 47px); }
+.noel .panel-shot { overflow: visible; position: relative; }
+.noel .panel-shot img { border-radius: 13px; }
+.noel .p-card, .noel .feature { position: relative; }
+
+/* ---------- Cuối trang: xóm nhỏ lên đèn ---------- */
+.noel .n-night { background: linear-gradient(180deg, #051a15 0%, #0b3228 58%, #1a5a48 100%); color: var(--cream); padding-bottom: 350px; overflow: clip; }
+.noel .n-night .title { color: #fff; }
+.noel .n-night .title em { color: #ffdc8a; }
+.noel .n-night .sub { color: rgba(253,246,230,.84); }
+.noel .n-night > .wrap { z-index: 2; position: relative; }
+.n-village { position: absolute; left: 50%; bottom: -1px; width: max(100%, 1180px); transform: translateX(-50%); height: 330px; }
+.n-village .w { fill: #29483e; transition: fill .9s; }
+.n-village.in .w { fill: #ffd772; }
+.n-village .smoke { transform-box: fill-box; transform-origin: 50% 100%; animation: n-smoke 6s ease-in-out infinite; }
+@keyframes n-smoke { 0% { opacity: 0; transform: translateY(6px) scale(.6); } 35% { opacity: .5; } 100% { opacity: 0; transform: translate(12px, -26px) scale(1.5); } }
+.noel footer { border-top: 0; background: var(--pine-0); position: relative; padding-top: 0; padding-bottom: 84px; }   /* chừa chỗ cho nút hiệu ứng */
+.noel footer .n-knit { height: 60px; background-size: auto 60px; margin-bottom: 28px; }
+
+/* ---------- Tuyết rơi + nút điều khiển ---------- */
+#n-snow { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 60; }
+.n-ctl { position: fixed; left: 16px; bottom: 16px; z-index: 70; display: flex; gap: 4px; padding: 5px; border-radius: 999px; background: rgba(7,34,28,.72); backdrop-filter: blur(16px) saturate(1.6); -webkit-backdrop-filter: blur(16px) saturate(1.6); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 10px 26px -10px rgba(0,0,0,.5); }
+.n-ctl button { width: 40px; height: 40px; border-radius: 50%; border: 0; background: transparent; color: rgba(253,246,230,.6); cursor: pointer; display: grid; place-items: center; transition: background .2s, color .2s; }
+.n-ctl button:hover { background: rgba(253,246,230,.12); }
+.n-ctl button[aria-pressed="true"] { color: #ffdc8a; }
+.n-ctl svg { width: 21px; height: 21px; }
+
+/* ---------- Tắt hiệu ứng / máy yêu cầu giảm chuyển động ---------- */
+html.noel-calm *, html.noel-calm *::before, html.noel-calm *::after { animation-play-state: paused !important; }
+html.noel-calm .n-sleigh { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .n-bulb, .n-bulb.lit .halo, .n-village .smoke, .noel .scene:nth-child(4)::before, .n-globe.shake { animation: none; }
+  .n-sleigh { display: none; }
+  .n-cap { transition: none; }
+}
+
+@media (max-width: 960px) {
+  .noel .num { transform-origin: 50% -80px; }
+  .noel .num b { width: 142px; height: 142px; font-size: 48px; }
+  .noel .num:nth-child(1) b { font-size: 34px; }
+  .noel .numbers { row-gap: 86px; padding-top: 70px; }
+  .noel .num:nth-child(n+3)::before { height: 60px; }
+  /* Điện thoại: ruy băng nằm ngang phía trên để không che số tiền */
+  .noel .plan { padding-top: 64px; }
+  .noel .plan::after { left: 0; right: 0; top: 0; bottom: auto; width: auto; height: 30px; border-radius: 24px 24px 0 0; background: linear-gradient(180deg, #b98718, #f3cf73 35%, #e4b43c 65%, #a97911); }
+  .noel .plan > .n-bow { width: 122px; right: 22px; top: -24px; }
+  .noel .plan li, .noel .plan .note { padding-right: 0; }
+  .noel .plan .amount { max-width: none; }
+}
+@media (max-width: 680px) {
+  .noel .n-night { padding-bottom: 290px; }
+  .n-village { height: 270px; width: 1000px; }
+  .noel .after .n-bow { width: 108px; right: 20px; top: -22px; }
+  .noel .compare::before { height: 58px; background-size: auto 58px; }
+  .n-drift { height: 38px; }
+  .n-ctl { left: 10px; bottom: 10px; }
+  .n-ctl button { width: 38px; height: 38px; }
+}
+@media print { #n-snow, .n-ctl, .n-lights { display: none; } }

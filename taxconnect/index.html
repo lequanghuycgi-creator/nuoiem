@@ -249,6 +249,15 @@
     .alert-mat { padding: 18px; font-size: 15px; }
   }
 </style>
+<!-- Chủ đề Giáng sinh: tự bật đến hết 03/01/2027 (giờ VN), sau đó trang tự về giao diện thường.
+     Xem thử: thêm ?noel=1 (bật) hoặc ?noel=0 (tắt) vào cuối địa chỉ. -->
+<script>
+(function () {
+  var q = new URLSearchParams(location.search).get('noel');
+  if (q === '1' || (q !== '0' && Date.now() < Date.UTC(2027, 0, 3, 17))) document.documentElement.classList.add('noel');
+})();
+</script>
+<link rel="stylesheet" href="../noel/noel.css">
 </head>
 <body>
 
@@ -519,5 +528,6 @@ const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => {
 }, { threshold: .12 }) : null;
 document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
 </script>
+<script src="../noel/noel.js"></script>
 </body>
 </html>
