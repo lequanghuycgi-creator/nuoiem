@@ -64,7 +64,7 @@
   const V = [
     [1236, 'Rà soát hồ sơ khai thuế', 'Công ty B', 'HN', '18/12', -7, 0], [1240, 'Trả lời văn bản của NNT', 'Công ty A', 'MQ', '20/12', -5, 1], [1228, 'Xử lý hồ sơ hoàn thuế', 'Công ty C', 'KL', '21/12', -4, 1],
     [1237, 'Rà soát quyết toán TNDN', 'Công ty D', 'VN', '23/12', -2, 1], [1244, 'Kiểm tra hóa đơn đầu vào', 'DNTN H', 'MQ', '24/12', -1, 0], [1251, 'Đôn đốc thu nợ thuế quý 4', 'Công ty E', 'TH', '25/12', 0, 1],
-    [1255, 'Xác minh hóa đơn theo đề nghị', 'Công ty G', 'QB', '27/12', 2, 1], [1258, 'Đóng mã số thuế, chuyển địa điểm', 'DNTN I', 'DT', '28/12', 3, 0], [1262, 'Hướng dẫn DN nộp tờ khai', 'Công ty K', 'NA', '31/12', 6, 0], [1264, 'Trả lời văn bản của NNT', 'Công ty L', 'TT', '04/01', 10, 0]
+    [1255, 'Xác minh hóa đơn theo đề nghị', 'Công ty G', 'QB', '28/12', 3, 1], [1258, 'Đóng mã số thuế, chuyển địa điểm', 'DNTN I', 'DT', '28/12', 3, 0], [1262, 'Hướng dẫn DN nộp tờ khai', 'Công ty K', 'NA', '31/12', 6, 0], [1264, 'Trả lời văn bản của NNT', 'Công ty L', 'TT', '04/01', 10, 0]
   ];
   const ST = ['Chưa thực hiện', 'Đang thực hiện', 'Đã hoàn thành'];
   const warn = (w, s) => s === 2 ? '<span></span>' : `<span class="wr ${w < 0 ? 'r' : w <= 3 ? 'a' : ''}">${w < 0 ? `Quá hạn ${-w} ngày` : w === 0 ? 'Hạn hôm nay' : `Còn ${w} ngày`}</span>`;
@@ -138,7 +138,7 @@
 
     /* 8:10 – Tổng quan của Quân */
     { me: 'MQ', tab: 'tq', shot: 'tong-quan', cap: 'Bấm vào <b>dòng màu đỏ</b> để xem việc bị quên.',
-      html: `<div class="tq"><h5>Xin chào, Lê Minh Quân<small>Thứ sáu, 25/12/2026 · Ngày 17 tháng 11, năm Bính Ngọ</small></h5><div class="st">${[['timer', '#f4727a', '#dc3a44', 23, 'Việc quá hạn', 'hotb'], ['cal', '#ffa64a', '#f07f14', 1, 'Đến hạn hôm nay'], ['timer', '#f5c04a', '#df9b12', 3, 'Hạn trong 3 ngày'], ['task', '#7b86ff', '#4d5ef0', 42, 'Việc chưa xong'], ['cal', '#f7729a', '#e2487a', 1, 'Lịch họp hôm nay'], ['msg', '#5aa2f7', '#2b77e6', 2, 'Tin chưa đọc']].map(s => `<div class="${s[5] || ''}">${tile(s[0], s[1], s[2])}<b data-n="${s[3]}">0</b>${s[4]}</div>`).join('')}</div><div class="cd"><header>Việc của tôi<small>Xem cả 42 việc</small></header>${[['Trả lời văn bản của NNT', 'Công ty A', '20/12', -5], ['Rà soát quyết toán TNDN', 'Công ty M', '21/12', -4], ['Xử lý hồ sơ hoàn thuế', 'Công ty N', '23/12', -2], ['Kiểm tra hóa đơn đầu vào', 'DNTN H', '24/12', -1], ['Xác minh hóa đơn theo đề nghị', 'Công ty P', '25/12', 0], ['Đôn đốc thu nợ thuế quý 4', 'Công ty Q', '27/12', 2], ['Hướng dẫn DN nộp tờ khai', 'Công ty R', '31/12', 6]].map((t, i) => `<div class="tk ${i ? '' : 'hot'}"><i></i><span class="n">${t[0]}<small>${t[1]}</small></span><span class="d">${t[2]}</span>${warn(t[3], 0)}</div>`).join('')}</div></div>`,
+      html: `<div class="tq"><h5>Xin chào, Lê Minh Quân<small>Thứ sáu, 25/12/2026 · Ngày 17 tháng 11, năm Bính Ngọ</small></h5><div class="st">${[['timer', '#f4727a', '#dc3a44', 23, 'Việc quá hạn', 'hotb'], ['cal', '#ffa64a', '#f07f14', 1, 'Đến hạn hôm nay'], ['timer', '#f5c04a', '#df9b12', 3, 'Hạn trong 3 ngày'], ['task', '#7b86ff', '#4d5ef0', 42, 'Việc chưa xong'], ['cal', '#f7729a', '#e2487a', 1, 'Lịch họp hôm nay'], ['msg', '#5aa2f7', '#2b77e6', 2, 'Tin chưa đọc']].map(s => `<div class="${s[5] || ''}">${tile(s[0], s[1], s[2])}<b data-n="${s[3]}">0</b>${s[4]}</div>`).join('')}</div><div class="cd"><header>Việc của tôi<small>Xem cả 42 việc</small></header>${[['Trả lời văn bản của NNT', 'Công ty A', '20/12', -5], ['Rà soát quyết toán TNDN', 'Công ty M', '21/12', -4], ['Xử lý hồ sơ hoàn thuế', 'Công ty N', '23/12', -2], ['Kiểm tra hóa đơn đầu vào', 'DNTN H', '24/12', -1], ['Xác minh hóa đơn theo đề nghị', 'Công ty P', '25/12', 0], ['Đôn đốc thu nợ thuế quý 4', 'Công ty Q', '28/12', 3], ['Hướng dẫn DN nộp tờ khai', 'Công ty R', '31/12', 6]].map((t, i) => `<div class="tk ${i ? '' : 'hot'}"><i></i><span class="n">${t[0]}<small>${t[1]}</small></span><span class="d">${t[2]}</span>${warn(t[3], 0)}</div>`).join('')}</div></div>`,
       run(v, q) {
         $$('.st b', v).forEach(b => count(b, 0, +b.dataset.n, 1100));
         q.at(700, () => { const t = toast(tile('bell', '#ffa64a', '#f07f14'), 'Bản tin đầu ngày', '23 việc quá hạn, 1 việc đến hạn hôm nay, họp giao ban lúc 14:30'); v.appendChild(t); q.at(3400, () => t.remove()); });
@@ -250,7 +250,7 @@
             const t = $('.wait .t', v);
             q.at(600, () => { t.innerHTML = '14:02 ' + ic('check'); }); q.at(1300, () => { t.innerHTML = '14:02 ' + ic('checks'); });
             q.at(2000, () => { lap.remove(); say(v, `<div class="ms pop">${av('DT', 28)}<div class="bb">Em vừa về. Em nắm rồi anh ạ.<span class="t">14:03</span></div></div>`); });
-            q.at(3300, () => { $('.cp', v).insertAdjacentHTML('beforebegin', `<div class="sch pop">${ic('clock')}<span>Hẹn <b>8:00 sáng mai</b> gửi Thắng: “Em nhớ mang hồ sơ sang phòng họp nhé.”</span></div>`); });
+            q.at(3300, () => { $('.cp', v).insertAdjacentHTML('beforebegin', `<div class="sch pop">${ic('clock')}<span>Hẹn <b>8:00 thứ Hai</b> gửi Thắng: “Em nhớ mang hồ sơ sang phòng họp nhé.”</span></div>`); });
           });
           $('button', lap).onclick = on; q.auto(3800, on);
         });
