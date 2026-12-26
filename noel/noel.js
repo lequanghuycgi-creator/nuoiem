@@ -469,7 +469,8 @@
     drawSnow(dt, t);
     start();
   }
-  function start() { if (live && !raf && !document.hidden) raf = requestAnimationFrame(loop); }
+  let chieu = false;   // đang phát video thì ngừng tuyết và cực quang cho nhẹ máy, khỏi che hình
+  function start() { if (live && !chieu && !raf && !document.hidden) raf = requestAnimationFrame(loop); }
   function stop() { cancelAnimationFrame(raf); raf = 0; sx.clearRect(0, 0, SW, SH); }
   document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else start(); });
 
@@ -499,6 +500,11 @@
     if (!on) { if (ac) { ac.close(); ac = null; } return; }
     ac = new (window.AudioContext || window.webkitAudioContext)(); bus = ac.createGain(); bus.gain.value = .55; bus.connect(ac.destination);
     let at = ac.currentTime + .1; const next = () => { at = song(at) + .6; timer = setTimeout(next, (at - ac.currentTime - 1) * 1000); }; next();
+  });
+
+  document.addEventListener('dang-chieu', e => {
+    chieu = !!e.detail; if (!chieu) { prev = performance.now(); start(); return; }
+    stop(); const m = $('#n-music'); if (m.getAttribute('aria-pressed') === 'true') m.click();
   });
 
   /* ============ Khởi động ============ */

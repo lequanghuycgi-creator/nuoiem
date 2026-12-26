@@ -28,6 +28,19 @@
   "publisher": { "@type": "Organization", "name": "kiemtrathue.vn", "url": "https://kiemtrathue.vn/" }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "TaxConnect 0.5.0: câu chuyện một Tổ mười người và cuốn sổ công việc",
+  "description": "Video 3 phút giới thiệu TaxConnect: sổ công việc, nhắn tin và gửi file trong mạng nội bộ, miễn phí.",
+  "thumbnailUrl": "https://kiemtrathue.vn/taxconnect/video/bia.jpg",
+  "contentUrl": "https://kiemtrathue.vn/taxconnect/video/taxconnect-1080.mp4",
+  "uploadDate": "2026-12-26T00:00:00+07:00",
+  "duration": "PT3M4S",
+  "inLanguage": "vi"
+}
+</script>
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9BPJ2B3L2L"></script>
 <script>
@@ -40,8 +53,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="trang.css?v=050">
-<link rel="stylesheet" href="truyen.css?v=050">
+<link rel="stylesheet" href="trang.css?v=051">
+<link rel="stylesheet" href="truyen.css?v=051">
 <!-- Chủ đề Giáng sinh: tự bật đến hết 03/01/2027 (giờ VN), sau đó trang tự về giao diện thường.
      Xem thử: thêm ?noel=1 (bật) hoặc ?noel=0 (tắt) vào cuối địa chỉ. -->
 <script>
@@ -80,17 +93,23 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           Tải miễn phí
         </a>
-        <a href="#cau-chuyen" class="btn btn-ghost btn-lg">Đọc câu chuyện, 5 phút</a>
+        <a href="#phim" class="btn btn-ghost btn-lg" id="xem-video"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.200v13.600a.8.800 0 0 0 1.200.7l11-6.800a.8.800 0 0 0 0-1.400l-11-6.800a.8.800 0 0 0-1.200.7z"/></svg>Xem video, 3 phút</a>
       </div>
       <p class="dl-meta"><b>Phiên bản 0.5.0</b> · Windows 7, 10, 11 · 1 file .exe · Không cần tài khoản hay mật khẩu</p>
     </div>
   </div>
   <div class="wrap hero-stage">
     <div class="device" id="hero-device">
-      <div class="device-bar"><b></b><b></b><b></b><span>TaxConnect — Tổng quan</span></div>
-      <img src="img/v05/tong-quan.webp" alt="Trang Tổng quan của TaxConnect 0.5.0: 9 việc quá hạn, 1 việc đến hạn hôm nay, việc của tôi và lịch 7 ngày tới" width="1366" height="768" data-shot="tong-quan">
+      <div class="device-bar"><b></b><b></b><b></b><span>Video giới thiệu TaxConnect 0.5.0</span></div>
+      <div class="phim" id="phim">
+        <video id="video" controls playsinline preload="none" poster="video/bia.jpg" width="1280" height="720" aria-label="Video giới thiệu TaxConnect, 3 phút, có lồng tiếng và chữ trên hình">
+          <source src="video/taxconnect-720.mp4" type="video/mp4" media="(max-width: 700px)">
+          <source src="video/taxconnect-1080.mp4" type="video/mp4">
+          Trình duyệt này không phát được video. <a href="video/taxconnect-1080.mp4">Tải video về máy</a>
+        </video>
+      </div>
     </div>
-    <p class="shot-cap">Ảnh chụp từ bản 0.5.0 với dữ liệu mẫu · Chạm vào ảnh để phóng to</p>
+    <p class="shot-cap">Có lồng tiếng (giọng đọc tạo bằng AI) và chữ trên hình. Không tiện xem? <a href="#cau-chuyen">Đọc câu chuyện, 5 phút</a></p>
   </div>
 </header>
 
@@ -529,7 +548,7 @@
   </div>
 </footer>
 
-<script src="truyen.js?v=050"></script>
+<script src="truyen.js?v=051"></script>
 <script src="../noel/noel.js"></script>
 </body>
 </html>

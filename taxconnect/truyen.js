@@ -446,6 +446,20 @@
   $('#copy-invite').addEventListener('click', async e => { const b = e.currentTarget; await copy($('#invite-text').textContent.trim()); flash(b, 'Đã sao chép'); track('sao_chep_loi_ru'); });
   $('#share').addEventListener('click', async e => { const b = e.currentTarget, u = 'https://kiemtrathue.vn/taxconnect/'; track('gui_link_sang_may_tinh'); if (navigator.share) { try { await navigator.share({ title: 'TaxConnect 0.5.0', text: 'Sổ công việc và nhắn tin trong mạng nội bộ', url: u }); } catch (x) {} } else { await copy(u); flash(b, 'Đã sao chép link'); } });
 
+  /* ============ Video giới thiệu ============ */
+  (function () {
+    const v = $('#video'), box = $('#phim'); if (!v || !v.canPlayType) return;
+    const nut = el('<button type="button" class="phim-nut" aria-label="Xem video giới thiệu, 3 phút"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.200v13.600a.8.800 0 0 0 1.200.7l11-6.800a.8.800 0 0 0 0-1.400l-11-6.800a.8.800 0 0 0-1.200.7z"/></svg></i><span>Xem video, 3 phút</span></button>');
+    v.controls = false; box.appendChild(nut); const moc = new Set(), ghi = m => { if (!moc.has(m)) { moc.add(m); track('xem_video_taxconnect', { moc: m }); } };
+    const mo = () => { nut.remove(); v.controls = true; const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+    nut.addEventListener('click', () => { mo(); v.focus({ preventScroll: true }); });
+    $('#xem-video').addEventListener('click', e => { e.preventDefault(); $('#hero-device').classList.add('dang-chieu'); box.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); mo(); });
+    // Báo cho giao diện Noel tạm dừng tuyết và nhạc hộp trong lúc video phát
+    const bao = d => { $('#hero-device').classList.toggle('dang-chieu', d || v.currentTime > 0 && !v.ended); document.dispatchEvent(new CustomEvent('dang-chieu', { detail: d })); };
+    v.addEventListener('play', () => { bao(true); ghi('bat_dau'); }); v.addEventListener('pause', () => bao(false));
+    v.addEventListener('timeupdate', () => { if (v.duration && v.currentTime > v.duration / 2) ghi('nua'); }); v.addEventListener('ended', () => { bao(false); ghi('het'); });
+  })();
+
   /* ============ Đo lường ============ */
   $$('a.dl').forEach(a => a.addEventListener('click', () => track('tai_taxconnect', { vi_tri: a.dataset.vt || '', phien_ban: '0.5.0' })));
   $$('a.zl').forEach(a => a.addEventListener('click', () => track('nhan_tin_taxconnect_zalo', { vi_tri: a.dataset.vt || '' })));
