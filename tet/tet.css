@@ -160,6 +160,7 @@ html.tet-sang { --t-dat: #f3dfb9; }
   .tet-sang #top.hero > .wrap:not(.hero-stage) { padding-bottom: min(122vw, 730px); }
   .t-canh { left: 50%; width: min(104vw, 620px); transform: translateX(-50%); bottom: 116px; }
   .t-mai { display: none; }
+  .t-troi .t-phao { opacity: .6; }
   .t-cd { width: 230px; top: 56px; opacity: .95; }
   .t-troi.nha .t-cd { top: auto; bottom: calc(min(104vw, 620px) - 74px); width: min(54vw, 300px); }
   .tet-sang .t-troi.nha .t-cd { bottom: calc(min(104vw, 620px) - 34px); }

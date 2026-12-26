@@ -91,7 +91,7 @@
     const x = c.getContext('2d'); let W = 0, H = 0, d = 1, ten = [], hat = [], cho = .3, mo = 0;
     const co = () => { const w = c.clientWidth, h = c.clientHeight; if (!w || (w === W && h === H)) return; W = w; H = h; d = Math.min(devicePixelRatio || 1, 1.5); c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0); if (!live) tinh(); };
     const no = (px, py, R, m) => { const n = small ? 46 : 84, k = Math.random() < .4, g = x.createRadialGradient(px, py, 0, px, py, R * .55); g.addColorStop(0, 'rgba(255,240,205,.85)'); g.addColorStop(.25, 'rgba(255,205,130,.3)'); g.addColorStop(1, 'rgba(255,170,90,0)'); x.globalAlpha = 1; x.fillStyle = g; x.beginPath(); x.arc(px, py, R * .55, 0, 7); x.fill(); for (let i = 0; i < n; i++) { const a = i / n * 6.283 + rnd(-.04, .04), v = R * (k && i % 2 ? .55 : rnd(.86, 1.04)); hat.push({ x: px, y: py, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 1, d: rnd(1.6, 2.4), c: m[i % 3 ? 0 : 1], r: rnd(1.6, 2.8) }); } if (hat.length > 700) hat.splice(0, hat.length - 700); };
-    const vung = () => small || !isHome ? [rnd(.1, .9) * W, rnd(.12, .34) * H] : Math.random() < .8 ? [rnd(.54, .76) * W, rnd(.2, .46) * H] : [rnd(.08, .5) * W, rnd(.16, .3) * H];
+    const vung = () => small || !isHome ? [rnd(.1, .9) * W, rnd(.12, .34) * H] : [rnd(.56, .76) * W, rnd(.22, .46) * H];
     const ban = (tx, ty) => { const p = tx === undefined ? vung() : [tx, ty]; ten.push({ x: p[0] + rnd(-40, 40), y: H * .92, tx: p[0], ty: p[1], t: 0, m: MAU[Math.floor(rnd(0, MAU.length))], R: rnd(170, small ? 230 : 340) }); };
     const tinh = () => { x.clearRect(0, 0, W, H); small ? [[.2, .16, 90, 0], [.84, .3, 60, 1]] : isHome ? [[.6, .36, 118, 0], [.79, .5, 56, 1]] : [[.2, .3, 90, 0], [.72, .5, 60, 1]].forEach(q => { const n = 48; for (let i = 0; i < n; i++) { const a = i / n * 6.283, r = q[2] * (i % 2 ? 1 : .84) * (small ? .55 : 1), X = q[0] * W, Y = q[1] * H, ex = X + Math.cos(a) * r, ey = Y + Math.sin(a) * r + r * .14; x.globalAlpha = .85; x.strokeStyle = MAU[q[3]][i % 3 ? 0 : 1]; x.lineWidth = 1.8; x.beginPath(); x.moveTo(X + Math.cos(a) * r * .2, Y + Math.sin(a) * r * .2); x.quadraticCurveTo(X + Math.cos(a) * r * .6, Y + Math.sin(a) * r * .6, ex, ey); x.stroke(); x.fillStyle = '#fff6d5'; x.beginPath(); x.arc(ex, ey, 2.2, 0, 7); x.fill(); } }); x.globalAlpha = 1; };
     co();
@@ -154,7 +154,7 @@
   function denLong(nums) {
     const st = nums.map(() => ({ a: 0, v: 0 })); let thay = false, py = scrollY; new IntersectionObserver(e => { thay = e[0].isIntersecting; }).observe(nums[0].parentNode);
     nums.forEach((n, i) => n.addEventListener('pointerenter', e => { st[i].v += (e.movementX >= 0 ? 1 : -1) * 34; }));
-    lac = dt => { const sv = clamp(scrollY - py, -60, 60); py = scrollY; if (!thay) return; st.forEach((s, i) => { s.v += (-26 * s.a - 1.1 * s.v) * dt + sv * .11 * (i % 2 ? -1 : 1); s.a = clamp(s.a + s.v * dt, -13, 13); nums[i].style.setProperty('--sw', s.a.toFixed(2) + 'deg'); }); };
+    lac = dt => { const sv = clamp(scrollY - py, -60, 60); py = scrollY; if (!thay) return; st.forEach((s, i) => { s.v += (-26 * s.a - 1.1 * s.v) * dt + sv * .11 * (i % 2 ? -1 : 1); s.a = clamp(s.a + s.v * dt, -7, 7); nums[i].style.setProperty('--sw', s.a.toFixed(2) + 'deg'); }); };
   }
 
   // Cuối trang: phố nhỏ đêm Tết, cơ quan Thuế ở giữa, đèn cửa sổ sáng dần
