@@ -116,7 +116,8 @@ html.noel {
   .noel #top.hero > .wrap > .n-tree { grid-column: 2; grid-row: 1 / span 8; justify-self: stretch; height: 660px; }
   .noel #top.hero .display { font-size: clamp(40px, 5vw, 62px); }
   .noel #top.hero .sub { margin: 22px 0 30px; max-width: 560px; }
-  .noel #top.hero .cta { justify-content: flex-start; }
+  .noel #top.hero .cta { justify-content: flex-start; gap: 10px; }
+  .noel #top.hero .cta .btn { padding: 14px 18px; font-size: 15px; }   /* ba nút vừa một hàng */
   .noel #top.hero .product-name { justify-content: flex-start; font-size: clamp(14px, 1.32vw, 18px); letter-spacing: .05em; white-space: nowrap; margin-bottom: 18px; }
   .noel #top.hero .product-name::before, .noel #top.hero .product-name::after { display: none; }
   .noel #top.hero .hero-stage { margin-top: 64px; }

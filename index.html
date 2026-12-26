@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>kiemtrathue.vn – Phần mềm tự động hóa nghiệp vụ quản lý Thuế</title>
 <meta name="description" content="Công cụ Excel do Công chức Thuế xây dựng: tải hóa đơn, tờ khai, phân tích rủi ro 5 năm và xuất hồ sơ kiểm tra tự động.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Phần mềm tự động hóa nghiệp vụ quản lý Thuế: câu chuyện của Lan",
+  "description": "Video 2 phút kể một ngày làm việc của Lan, công chức Tổ Quản lý hỗ trợ doanh nghiệp số 1, trước và sau khi có phần mềm.",
+  "thumbnailUrl": "https://kiemtrathue.vn/video/bia.jpg",
+  "contentUrl": "https://kiemtrathue.vn/video/kiemtrathue-1080.mp4",
+  "uploadDate": "2026-12-26T00:00:00+07:00",
+  "duration": "PT2M11S",
+  "inLanguage": "vi"
+}
+</script>
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9BPJ2B3L2L"></script>
 <script>
@@ -161,6 +174,17 @@
   /* ---------- Story timeline ---------- */
   .story-intro { margin-bottom: 88px; }
   .timeline { position: relative; max-width: 780px; margin: 0 auto; }
+  .story-intro:has(+ .phim-khoi) { margin-bottom: 48px; }
+  .phim-khoi { max-width: 1000px; margin: 0 auto 104px; }
+  .phim { position: relative; aspect-ratio: 16 / 9; background: #17100e; border-radius: 20px; overflow: hidden; box-shadow: 0 50px 90px -40px rgba(60,10,10,.45); scroll-margin-top: 80px; }
+  .phim video { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .phim-nut { position: absolute; inset: 0; width: 100%; border: 0; background: linear-gradient(180deg, rgba(20,12,10,0) 45%, rgba(20,12,10,.45)); color: #fff; cursor: pointer; display: grid; place-items: center; align-content: center; gap: 14px; padding-top: 17%; font: 700 18px 'Be Vietnam Pro', sans-serif; }
+  .phim-nut i { width: 96px; height: 96px; border-radius: 50%; background: var(--brand); display: grid; place-items: center; box-shadow: 0 0 0 10px rgba(255,255,255,.22), 0 24px 44px -12px rgba(0,0,0,.6); transition: transform .25s var(--ease), background .25s; }
+  .phim-nut svg { width: 44px; height: 44px; margin-left: 6px; }
+  .phim-nut span { padding: 7px 16px; border-radius: 99px; background: rgba(20,12,10,.72); }
+  .phim-nut:hover i { transform: scale(1.07); background: var(--brand-ink); }
+  .phim-nut:focus-visible { outline: 3px solid var(--gold-light); outline-offset: -6px; }
+  .phim-chu { margin-top: 18px; text-align: center; font-size: 15px; color: var(--ink-2); }
   .timeline::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(180deg, var(--gold), var(--brand) 70%, #3a2a24); }
   .scene { position: relative; padding-left: 52px; margin-bottom: 88px; }
   .scene:last-child { margin-bottom: 0; }
@@ -453,6 +477,13 @@
     .product-name { letter-spacing: .03em; gap: 10px; }
     .product-name::before, .product-name::after { flex-basis: 22px; }
     .story-intro { margin-bottom: 56px; }
+    .story-intro:has(+ .phim-khoi) { margin-bottom: 32px; }
+    .phim-khoi { margin-bottom: 72px; }
+    .phim { border-radius: 14px; }
+    .phim-nut { align-content: end; padding: 0 0 26px; }   /* nút nằm thấp để không che câu thoại trên ảnh bìa */
+    .phim-nut span { display: none; }
+    .phim-nut i { width: 58px; height: 58px; box-shadow: 0 0 0 6px rgba(255,255,255,.22); }
+    .phim-nut svg { width: 28px; height: 28px; margin-left: 4px; }
     .scene { padding-left: 40px; margin-bottom: 64px; }
     .scene p { font-size: 17px; }
     .ba-col { padding: 28px 22px; }
@@ -514,6 +545,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         Tải miễn phí
       </a>
+      <a href="#phim" class="btn btn-ghost" id="xem-video"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8a.8.8 0 0 0-1.2.7z"/></svg>Xem video</a>
       <a href="#cau-chuyen" class="btn btn-ghost">Đọc câu chuyện của tôi và bạn</a>
     </div>
     <p class="hero-note reveal d3">Do Công chức Thuế xây dựng · Hỗ trợ trực tiếp qua Zalo</p>
@@ -531,6 +563,16 @@
   <div class="wrap">
     <div class="center story-intro">
       <h2 class="title reveal">Có lẽ anh chị đã quen<br>với một ngày như thế này.</h2>
+    </div>
+    <div class="phim-khoi reveal">
+      <div class="phim" id="phim">
+        <video id="video" controls playsinline preload="none" poster="video/bia.jpg" width="1280" height="720" aria-label="Video câu chuyện của Lan, 2 phút 11 giây, có lồng tiếng và chữ trên hình">
+          <source src="video/kiemtrathue-720.mp4" type="video/mp4" media="(max-width: 700px)">
+          <source src="video/kiemtrathue-1080.mp4" type="video/mp4">
+          Trình duyệt này không phát được video. <a href="video/kiemtrathue-1080.mp4">Tải video về máy</a>
+        </video>
+      </div>
+      <p class="phim-chu">Câu chuyện của Lan, 2 phút 11 giây. Có lồng tiếng và chữ trên hình.</p>
     </div>
     <div class="timeline">
       <div class="scene reveal">
@@ -1221,6 +1263,30 @@ document.addEventListener('click', e => {
 
 // Đóng menu Công cụ khi bấm ra ngoài
 document.addEventListener('click', e => { document.querySelectorAll('details.dd[open]').forEach(d => { if (!d.contains(e.target)) d.removeAttribute('open'); }); });
+
+/* ---------- Video câu chuyện ---------- */
+(function () {
+  const v = document.getElementById('video'), box = document.getElementById('phim');
+  if (!v || !v.canPlayType) return;
+  const nut = document.createElement('button');
+  nut.type = 'button'; nut.className = 'phim-nut'; nut.setAttribute('aria-label', 'Xem video câu chuyện của Lan, 2 phút 11 giây');
+  nut.innerHTML = '<i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8a.8.8 0 0 0-1.2.7z"/></svg></i><span>Xem video, 2 phút</span>';
+  v.controls = false; box.appendChild(nut);
+  const moc = new Set(), ghi = m => { if (!moc.has(m)) { moc.add(m); track('xem_video_phan_mem', { moc: m }); } };
+  const mo = () => { nut.remove(); v.controls = true; const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+  nut.addEventListener('click', () => { mo(); v.focus({ preventScroll: true }); });
+  document.getElementById('xem-video').addEventListener('click', e => {
+    e.preventDefault();
+    box.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    mo();
+  });
+  // Báo cho giao diện Noel tạm dừng tuyết và nhạc hộp trong lúc video phát
+  const bao = d => document.dispatchEvent(new CustomEvent('dang-chieu', { detail: d }));
+  v.addEventListener('play', () => { bao(true); ghi('bat_dau'); });
+  v.addEventListener('pause', () => bao(false));
+  v.addEventListener('timeupdate', () => { if (v.duration && v.currentTime > v.duration / 2) ghi('nua'); });
+  v.addEventListener('ended', () => { bao(false); ghi('het'); });
+})();
 
 /* ---------- Motion ---------- */
 renderGallery();
