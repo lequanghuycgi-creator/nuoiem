@@ -454,7 +454,7 @@
     const mo = () => { nut.remove(); v.controls = true; const p = v.play(); if (p && p.catch) p.catch(() => {}); };
     nut.addEventListener('click', () => { mo(); v.focus({ preventScroll: true }); });
     $('#xem-video').addEventListener('click', e => { e.preventDefault(); $('#hero-device').classList.add('dang-chieu'); box.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); mo(); });
-    // Báo cho giao diện Noel tạm dừng tuyết và nhạc hộp trong lúc video phát
+    // Báo cho giao diện Tết tạm dừng hoa rơi, pháo hoa và nhạc trong lúc video phát
     const bao = d => { $('#hero-device').classList.toggle('dang-chieu', d || v.currentTime > 0 && !v.ended); document.dispatchEvent(new CustomEvent('dang-chieu', { detail: d })); };
     v.addEventListener('play', () => { bao(true); ghi('bat_dau'); }); v.addEventListener('pause', () => bao(false));
     v.addEventListener('timeupdate', () => { if (v.duration && v.currentTime > v.duration / 2) ghi('nua'); }); v.addEventListener('ended', () => { bao(false); ghi('het'); });

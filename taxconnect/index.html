@@ -55,15 +55,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="trang.css?v=051">
 <link rel="stylesheet" href="truyen.css?v=051">
-<!-- Chủ đề Giáng sinh: tự bật đến hết 03/01/2027 (giờ VN), sau đó trang tự về giao diện thường.
-     Xem thử: thêm ?noel=1 (bật) hoặc ?noel=0 (tắt) vào cuối địa chỉ. -->
+<!-- Chủ đề Tết Đinh Mùi 2027: đêm giao thừa đến 0 giờ 06/02/2027, rồi sáng mùng Một đến hết 20/02 (rằm tháng Giêng), sau đó trang tự về giao diện thường.
+     Xem thử: thêm ?tet=dem, ?tet=sang hoặc ?tet=0 vào cuối địa chỉ. -->
 <script>
 (function () {
-  var q = new URLSearchParams(location.search).get('noel');
-  if (q === '1' || (q !== '0' && Date.now() < Date.UTC(2027, 0, 3, 17))) document.documentElement.classList.add('noel');
+  var q = new URLSearchParams(location.search).get('tet'), n = Date.now(), c = document.documentElement.classList;
+  var k = q === 'dem' || q === 'sang' ? q : (q === '0' || n >= Date.UTC(2027, 1, 20, 17)) ? '' : n < Date.UTC(2027, 1, 5, 17) ? 'dem' : 'sang';
+  if (k) c.add('tet', 'tet-' + k);
 })();
 </script>
-<link rel="stylesheet" href="../noel/noel.css">
+<link rel="stylesheet" href="../tet/tet.css">
 </head>
 <body>
 
@@ -549,6 +550,7 @@
 </footer>
 
 <script src="truyen.js?v=051"></script>
-<script src="../noel/noel.js"></script>
+<script src="../tet/ve.js"></script>
+<script src="../tet/tet.js"></script>
 </body>
 </html>

@@ -277,9 +277,9 @@
 .tx.nar .xr { grid-template-columns: 24px 1fr 1.1fr 1fr; } .tx.nar .xr > :nth-child(4) { display: none; }
 .tx.nar .tlx > span:nth-child(n+4):nth-child(-n+6) { display: none; } .tx.nar .fm { flex-wrap: wrap; } .tx.nar .fm label { width: 100%; } .tx.nar .hd .seg > * { padding: 5px 8px; } .tx.nar .hd small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .tx.nar .fc { padding: 6px 9px; font-size: 11.5px !important; }
 
-html.noel .phim, html.noel .phim video, html.noel .phim-nut { border-radius: 0 0 15px 15px; }
-@media (max-width: 680px) { html.noel .phim, html.noel .phim video, html.noel .phim-nut { border-radius: 0 0 9px 9px; } }
-/* Giao diện Noel: nút tuyết/nhạc sang góc phải để không đè lên lời kể */
-html.noel .n-ctl { left: auto; right: 14px; bottom: 8px; }
-@media (min-width: 961px) { html.noel .st-sticky { height: min(610px, calc(100vh - 172px)); } }
+html.tet .phim, html.tet .phim video, html.tet .phim-nut { border-radius: 0 0 15px 15px; }
+@media (max-width: 680px) { html.tet .phim, html.tet .phim video, html.tet .phim-nut { border-radius: 0 0 9px 9px; } }
+/* Giao diện Tết: nút hoa rơi/nhạc sang góc phải để không đè lên lời kể */
+html.tet .t-ctl { left: auto; right: 14px; bottom: 8px; }
+@media (min-width: 961px) { html.tet .st-sticky { height: min(610px, calc(100vh - 172px)); } }
 @media (prefers-reduced-motion: reduce) { .tx *, .day .sun, .epi-art .ball { animation: none !important; transition: none !important; } .epi-art .ball { transform: translate(550px, 212px); opacity: 1; } }
